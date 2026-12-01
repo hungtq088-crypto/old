@@ -1,0 +1,930 @@
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Search,
+  ChevronDown,
+  ChevronUp,
+  MapPin,
+  Briefcase,
+  Building2,
+  ArrowLeft,
+  CheckCircle2,
+  Upload,
+  X,
+  Clock,
+  Mail,
+} from "lucide-react";
+
+// ============================================================================
+// JOB DATA DEFINITIONS
+// ============================================================================
+
+const JOBS_DATA = [
+  {
+    id: "senior-sre-hcmc",
+    countryCity: "Vietnam, Ho Chi Minh City",
+    title: "Senior Site Reliability Engineer",
+    positionType: "Regular Full-Time",
+    workingModel: "Hybrid",
+    locationShort: "HCMC",
+    department: "Engineering & DevOps",
+    jdCode: "JD: SENIOR DEVOPS - SITE RELIABILITY ENGINEER",
+    fullJD: (
+      <div className="space-y-8 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">About Slower</h3>
+          <p className="mt-2">
+            Slower was founded in 2026 in Ho Chi Minh City, Vietnam, delivering services to global customers. At Slower, we unite exceptional talent with diverse expertise, professional backgrounds, and fresh perspectives to build innovative AI solutions, tackle complex problems, and create meaningful impact for our customers to deliver AI solutions and help them enhance their workflows with AI.
+          </p>
+          <ul className="mt-3 space-y-2 pl-4">
+            <li><strong>• Our Mission:</strong> We measure our success by the success we create for every customer. Our mission is to deliver cutting-edge technology solutions that create meaningful, lasting value and drive success for our customers beyond what they can achieve on their own.</li>
+            <li><strong>• Our Culture:</strong> We define our culture by how we execute and the results we deliver. Our culture is built on taking full ownership of our commitments, doing the work with precision, and driving successful outcomes that help our customers.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2"><Clock className="w-5 h-5 text-[#00A86B]" /> Work Mode & Location</h3>
+          <ul className="mt-3 space-y-2 text-sm pl-4">
+            <li><strong>• Working Location:</strong> Remote anywhere in Vietnam or hybrid working in Slower office (HCMC).</li>
+            <li><strong>• Working Time:</strong> Monday - Friday, 8:00 AM - 5:30 PM.</li>
+            <li><strong>• Daily Standup:</strong> 1-2 hours Daily Standup on Tuesday-Friday, likely from 9:00 PM to 11:00 PM VNT.</li>
+            <li><strong>• Travel to the U.S.:</strong> The expectation is 1-4 trips/year, with each trip lasting 2-4 weeks.</li>
+            <li><strong>• Maintenance Work Hours:</strong> The resource will need to work USA hours for three days every three months to perform maintenance on key production systems.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">About The Role</h3>
+          <p className="mt-2">We are looking for candidates who demonstrate strength in the following areas:</p>
+          <ul className="mt-2.5 space-y-2 pl-4">
+            <li><strong>• Social Skills:</strong> Communicate effectively, collaborate well across time zones, and approach customer needs with empathy and a strong customer-service mindset.</li>
+            <li><strong>• Technical Skills:</strong> Bring the expertise needed for the role and continuously improve your craft.</li>
+            <li><strong>• Execution Skills:</strong> Take ownership, solve problems proactively, and follow through with excellence.</li>
+          </ul>
+          <p className="mt-4"><strong>This role:</strong> We're looking for a skilled and motivated DevOps - Site Reliability Engineer (SRE) to join our growing team. In this exciting role, you will be responsible for building and maintaining our cloud infrastructure, automating our CI/CD pipelines, and ensuring the reliability, performance, and scalability of our services. You will also leverage AI tooling to accelerate infrastructure automation and support AI-driven workloads. The ideal candidate will have a strong background in systems engineering and automation, with a focus on GCP, modern tooling, and a strong sense of ownership.</p>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">AI-Native & Opportunities at Slower</h3>
+          <p className="mt-2">AI is at the core of everything we do. We do not just treat AI as an extra tool; we build our mindset, daily workflows, and engineering solutions around it.</p>
+          <p className="mt-2">At Slower, your role is to automate everything possible with AI. You will work with the latest frontier models, gain hands-on exposure to real-world AI projects, and continuously experiment with emerging tools to eliminate repetitive work, solve complex problems, and level up how we build infrastructure.</p>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Key Responsibilities</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>Collaborate with development teams and business partners to define infrastructure scope, estimate effort, and improve software delivery practices across the SDLC.</li>
+            <li>Design, build, and maintain automated, repeatable cloud infrastructure and CI/CD pipelines to ensure safe and continuous software releases.</li>
+            <li>Proactively monitor system health, lead troubleshooting during production incidents, identify root causes, and conduct blameless post-mortems to prevent recurring issues.</li>
+            <li>Enforce system security, data protection, and compliance standards across all environments through automated patching, least-privilege access, and key rotation.</li>
+            <li>Actively integrate AI-powered tools into daily operations to automate workflows, while maintaining rigorous verification of all AI-generated code.</li>
+            <li>Share technical knowledge, maintain clear operational runbooks, and participate in on-call rotations and scheduled maintenance windows.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Key Deliverables</h3>
+          <p className="mt-2">As a Senior DevOps - Site Reliability Engineer, you will be expected to leverage AI as a core part of your engineering work, build highly available and reliable cloud platforms, and deliver robust operational solutions that drive successful customer outcomes.</p>
+          <div className="mt-5 space-y-6">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h4 className="font-bold text-slate-900">1. AI-Driven Engineering & Platform Enablement</h4>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+                <li><strong>AI-Assisted Operations & Automation:</strong> Actively leverage AI-powered tools throughout infrastructure management, including script generation, pipeline automation, log troubleshooting, and technical documentation. Use AI to improve operational efficiency and eliminate repetitive manual tasks.</li>
+                <li><strong>AI Platform Infrastructure & Optimization:</strong> Provision, configure, and maintain scalable GCP compute environments optimized for AI workloads, model hosting endpoints, and GPU/accelerator resources. Enforce automated scaling and auto-stop policies to optimize AI infrastructure costs.</li>
+                <li><strong>Responsible AI Use & Code Verification:</strong> Follow company and client security policies, data protection guidelines, and intellectual property standards when using AI tools. Ensure 100% human verification and safety checks on all AI-generated code, Terraform configurations, and terminal commands before running them in production environments.</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h4 className="font-bold text-slate-900">2. Cloud Infrastructure & Technical Excellence</h4>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+                <li><strong>Terraform & Infrastructure as Code (IaC):</strong> Manage all GCP infrastructure strictly through modular, reusable Terraform code. Eliminate manual console modifications and ensure zero state drift across Compute Engine, Managed Instance Groups (MIG), Disk Snapshots, Storage, and Artifact Registry.</li>
+                <li><strong>CI/CD Pipelines & Jenkins Platform Delivery:</strong> Build, manage, and scale declarative Jenkins pipelines using Groovy scripts. Maintain dynamic container build agents, eliminate manual UI job creation, and enable fast, zero-downtime releases and rapid rollback mechanisms.</li>
+                <li><strong>Containers & Workflow Orchestration:</strong> Build secure, optimized Docker images to ensure runtime consistency across environments. Design and maintain robust, version-controlled Apache Airflow DAGs to reliably orchestrate complex data processing and application tasks.</li>
+                <li><strong>Security, Compliance & OS Repaving:</strong> Implement automated OS hardening and repaving across both Linux and Windows environments. Enforce least-privilege IAM policies, manage automated key and credential rotation, and guarantee total protection of customer data.</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h4 className="font-bold text-slate-900">3. Reliability, Observability & Incident Response</h4>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+                <li><strong>System Observability & Monitoring:</strong> Design and maintain end-to-end monitoring and logging solutions using Prometheus, Cloud Monitoring, and PagerDuty. Implement meaningful alerts, health checks, and dashboards to detect potential issues proactively.</li>
+                <li><strong>Incident Management & Root Cause Analysis:</strong> Participate in on-call rotations, respond rapidly to production outages, restore services within target SLAs, and conduct thorough, blameless post-mortem investigations with permanent remediation.</li>
+                <li><strong>Resilience & Maintenance Windows:</strong> Architect resilient, multi-zone platforms with automated self-healing. Execute planned quarterly maintenance on critical production systems smoothly with proven rollback plans and zero unexpected downtime.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Job Qualifications</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>Bachelor's degree in Computer Science, Information Technology, or a related field.</li>
+            <li>Have over 7 years of experience as a DevOps Engineer, SRE, or a similar role.</li>
+            <li>Excellent verbal and written English communication skills are essential.</li>
+            <li>Strong proficiency with Terraform for managing cloud resources.</li>
+            <li>Hands-on experience with Jenkins, including managing Jenkins masters and agents, and writing Groovy scripts for pipeline automation.</li>
+            <li>Proven ability to troubleshoot and resolve issues in complex, interconnected systems quickly and efficiently.</li>
+            <li>Expertise in GCP services, including Compute Engine, MIG, Disk Snapshots, Storage, and Artifact Registry.</li>
+            <li>Solid experience with Docker and containerization principles.</li>
+            <li>Familiarity with Airflow for workflow management and orchestration.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+          <h3 className="text-lg font-extrabold text-slate-900">Benefits</h3>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
+            <li>15 days paid time off.</li>
+            <li>100% social insurance based on full gross salary.</li>
+            <li>Private/premium health insurance fully paid.</li>
+            <li>Company-provided equipment.</li>
+            <li>Exposure to real-world AI projects and opportunities to explore new AI tools and approaches.</li>
+            <li>The opportunity to work with experienced colleagues and collaborate with teams in Vietnam and internationally.</li>
+            <li>Experience working with global customers and solving practical business problems.</li>
+          </ul>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "us-bookkeeper",
+    countryCity: "Vietnam, Ho Chi Minh City",
+    title: "US Bookkeeper",
+    positionType: "Regular Full-Time",
+    workingModel: "Hybrid",
+    locationShort: "HCMC",
+    department: "Finance",
+    jdCode: "JD: US BOOKKEEPER",
+    fullJD: (
+      <div className="space-y-8 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">About Slower</h3>
+          <p className="mt-2">
+            Slower Vietnam is an AI Professional Services company, founded 2026 and headquartered in HCMC, Vietnam, delivering innovative AI solutions for customers across the Globe.
+          </p>
+          <ul className="mt-3 space-y-2 pl-4">
+            <li><strong>• Our Mission:</strong> To build a great AI company by bringing talented people together to create new paths to success, embrace big challenges, and shape the future.</li>
+            <li><strong>• Our Culture:</strong> We foster an inclusive workplace built on openness, mutual respect, and active listening. We believe that diverse perspectives make our team stronger, empowering everyone to deliver exceptional service while thriving together.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2"><Clock className="w-5 h-5 text-[#00A86B]" /> About the Role</h3>
+          <p className="mt-2">We are seeking a detail-oriented US Bookkeeper to manage daily financial operations, conduct monthly account reconciliations, process payroll and expense claims, and support month-end closing activities for our US operations. The ideal candidate has strong hands-on experience with QuickBooks, US accounting standards, and fluent English communication.</p>
+          <ul className="mt-3 space-y-2 text-sm pl-4">
+            <li><strong>• Work location:</strong> Ho Chi Minh City</li>
+            <li><strong>• Working mode:</strong> Work in office 3 days a week</li>
+            <li><strong>• Working hours:</strong> Monday–Friday | Overlap with US business hours (if required)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Key Responsibilities</h3>
+          <div className="mt-5 space-y-6">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h4 className="font-bold text-slate-900">1. Daily Financial Operations & Bank Reconciliation</h4>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm">
+                <li>Record and track all daily transactions (cash, bank transfers, vendor payments, and client receipts) in QuickBooks.</li>
+                <li>Perform daily/weekly bank reconciliations to ensure accounting records match actual bank balances and clearing accounts.</li>
+                <li>Conduct monthly company credit card reconciliations, matching receipts with statements and actively investigating discrepancies.</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h4 className="font-bold text-slate-900">2. Accounts Payable (AP) & Accounts Receivable (AR)</h4>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm">
+                <li><strong>AP:</strong> Verify standard vendor invoices and purchase orders before processing payments via Bill.com, ACH, or Wire transfers.</li>
+                <li><strong>AR:</strong> Issue client invoices, monitor aging reports, and execute timely collection follow-ups for overdue balances.</li>
+                <li><strong>Vendor Compliance:</strong> Collect and maintain Form W-9s from US vendors and handle annual Form 1099-NEC / 1099-MISC filings.</li>
+                <li>Track company fixed assets, equipment, and routine operational costs.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Job Qualifications</h3>
+          <ul className="mt-3 list-none space-y-3 text-sm pl-2">
+            <li>
+              <strong>• Education:</strong> Bachelor's Degree in Accounting, Finance, or a related discipline.
+            </li>
+            <li>
+              <strong>• Experience:</strong>
+              <ul className="mt-1 list-disc pl-6 space-y-1 text-slate-600">
+                <li>3+ years of professional bookkeeping or accounting experience.</li>
+                <li>At least 1+ years of hands-on experience using QuickBooks (Online/Desktop).</li>
+                <li>Experience working with US entities, US GAAP, and US vendor/payroll workflows is a strong plus.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>• Technical Skills:</strong>
+              <ul className="mt-1 list-disc pl-6 space-y-1 text-slate-600">
+                <li>Advanced proficiency in MS Excel (Pivot Tables, VLOOKUP/XLOOKUP, financial modeling basics).</li>
+                <li>Familiarity with US financial tools (Bill.com, Gusto, Expensify, Stripe, PayPal) is highly preferred.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+          <h3 className="text-lg font-extrabold text-slate-900">Benefits</h3>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
+            <li>Paid time off</li>
+            <li>100% Employer Paid Private Health Insurance</li>
+            <li>Company-provided equipment.</li>
+            <li>Work directly with an experienced Vietnam and International team.</li>
+            <li>Join a fast-growing startup where your contributions have significant and real impact.</li>
+          </ul>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "hr-manager",
+    countryCity: "Vietnam, Ho Chi Minh City",
+    title: "Human Resource Manager",
+    positionType: "Regular Full-Time",
+    workingModel: "Hybrid",
+    locationShort: "HCMC",
+    department: "People & Culture",
+    jdCode: "JD: HUMAN RESOURCE MANAGER",
+    fullJD: (
+      <div className="space-y-8 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">About Slower</h3>
+          <p className="mt-2">
+            Slower Vietnam is an AI Professional Services company, founded 2026 and headquartered in HCMC, Vietnam, delivering innovative AI solutions for customers across the Globe. Slower focuses on reimagining customer workflows with AI. We are committed to successful execution, delivering high-quality outcomes, and helping our customers achieve results beyond what they could accomplish on their own. We believe that the right talent, diverse perspectives, and strong execution are essential to creating lasting value for our customers.
+          </p>
+          <ul className="mt-3 space-y-2 pl-4">
+            <li><strong>• Our Mission:</strong> We measure our success by the success we create for every client. Our mission is to deliver cutting-edge technology solutions that create meaningful, lasting value and drive success for our customers beyond what they can achieve on their own.</li>
+            <li><strong>• Our Culture:</strong> We foster an inclusive, high-performance culture built on openness, mutual respect, empathy, and active listening. We value diverse perspectives, take ownership of our commitments, and work together to turn ideas into successful execution and measurable results. We hold ourselves accountable for delivering high-quality outcomes, supporting our customers, and consistently exceeding their expectations.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2"><Clock className="w-5 h-5 text-[#00A86B]" /> Work Mode & Location</h3>
+          <ul className="mt-3 space-y-2 text-sm pl-4">
+            <li><strong>• Location:</strong> Based in Vietnam and HCMC</li>
+            <li><strong>• Schedule:</strong> Hybrid model with 3 days a week working in the office during standard working hours or working remote with requirements to travel to office</li>
+            <li><strong>• Working Hours:</strong> Monday to Friday, 9am - 6pm with 1-2 hours of overlapping work time in the evening (subject to change based on client requirements)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">About the Role</h3>
+          <p className="mt-2">We are looking for candidates who demonstrate strength in the following areas:</p>
+          <ul className="mt-2.5 space-y-2 pl-4">
+            <li><strong>• Social Skills:</strong> Communicate clearly and respectfully, collaborate effectively, and build positive working relationships with teammates, customers, and stakeholders. Demonstrate empathy by understanding others' perspectives, listening actively, and responding thoughtfully to their needs and concerns. Provide strong customer service, take ownership of customer commitments, and maintain a professional, helpful, and solution-oriented attitude.</li>
+            <li><strong>• Technical Skills:</strong> Bring the expertise needed for the role and continuously improve your craft.</li>
+            <li><strong>• Execution Skills:</strong> Take ownership, solve problems proactively, and follow through with excellence.</li>
+          </ul>
+          <p className="mt-4"><strong>This role:</strong> We are seeking a hands-on HR Manager responsible for developing and managing the company's human resources function to support organizational growth and business objectives. You will oversee workforce planning, compensation and benefits, performance management, employee relations, HR analytics, legal compliance. Working closely with company leadership and department managers, you will establish effective HR policies, improve workforce efficiency, strengthen employee engagement, and ensure the company has the right people and processes to achieve its goals.</p>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Key Responsibilities</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>Develop workforce plans, forecast headcount, identify skill gaps, and optimize organizational structures, remote/hybrid working models, and workforce budgets.</li>
+            <li>Manage compensation and benefits programs, including salary benchmarking, health insurance, wellness programs, and performance bonuses.</li>
+            <li>Establish performance management frameworks, including OKRs, KPIs, continuous feedback, 360-degree reviews, career progression, and promotion processes.</li>
+            <li>Build a positive workplace culture through employee engagement initiatives, conflict resolution, grievance handling, team-building activities, and retention strategies.</li>
+            <li>Ensure compliance with labor regulations and manage employment-related matters, including NDAs, contractor agreements, visa sponsorship, workplace safety, and termination procedures.</li>
+            <li>Evaluate and implement HR technology solutions, including HRIS, employee self-service platforms.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Key Deliverables</h3>
+          <p className="mt-2">As an HR Manager, you will be expected to deliver the following:</p>
+          <ul className="mt-3 space-y-3 pl-4 text-sm">
+            <li><strong>• Workforce Planning & Organizational Design:</strong> Develop workforce plans, headcount forecasts, skill gap analysis, organizational structures, and workforce budget allocation.</li>
+            <li><strong>• Compensation & Benefits Framework:</strong> Establish salary benchmarking, compensation structures, employee benefits, and performance-based incentives.</li>
+            <li><strong>• Performance Management Framework:</strong> Implement company-wide OKRs, KPIs, performance reviews, continuous feedback, and career progression processes.</li>
+            <li><strong>• Employee Relations & Culture:</strong> Establish employee engagement programs, conflict resolution procedures, pulse surveys, and employee retention strategies.</li>
+            <li><strong>• HR Analytics & Reporting:</strong> Develop HR dashboards and reports covering workforce metrics, employee engagement, turnover, diversity, and productivity.</li>
+            <li><strong>• Employment Policies & Compliance:</strong> Maintain HR policies, employment agreements, confidentiality documentation, workplace safety policies, and termination procedures.</li>
+            <li><strong>• HR Technology & Systems:</strong> Implement and optimize HRIS, employee self-service platforms, people analytics tools, and HR automation solutions.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Qualifications</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>Bachelor's degree in Human Resources, Business Administration, or a related field.</li>
+            <li>7+ years of HR experience, preferably working in the technology industry, and prior startup experience.</li>
+            <li>Professional certifications such as SHRM or Mercer Total Rewards Certification would be considered advantageous.</li>
+            <li>Solid knowledge of Vietnam labour laws and HR best practices.</li>
+            <li>Ability to adjust between strategy and tactical execution and comfortably navigate ambiguous or "gray" areas.</li>
+            <li>Outstanding communication and social skills, combined with poise and confidence.</li>
+            <li>Strong analytical and reporting capabilities.</li>
+            <li>Professional proficiency in English and Vietnamese both written and spoken.</li>
+            <li>Ability to work independently in a dynamic, fast-paced environment.</li>
+            <li>Take ownership. Execute with speed and attention to detail. Communicate openly and proactively. Care about outcomes more than titles.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+          <h3 className="text-lg font-extrabold text-slate-900">Benefits</h3>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
+            <li>15 days paid time off + 30 days sick leave.</li>
+            <li>100% Employer Paid Private Health Insurance</li>
+            <li>Company-provided equipment.</li>
+            <li>Work directly with experienced Vietnam and US customers and teams.</li>
+            <li>Join a fast-growing startup where your contributions have significant and real impact.</li>
+          </ul>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "senior-cpp",
+    countryCity: "Vietnam, Anywhere",
+    title: "Senior Software Engineer (C/C++)",
+    positionType: "Regular Full-Time",
+    workingModel: "Remote",
+    locationShort: "Anywhere in Vietnam",
+    department: "Engineering",
+    jdCode: "JD: SENIOR SOFTWARE ENGINEER FOR C/C++",
+    fullJD: (
+      <div className="space-y-8 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">About Slower</h3>
+          <p className="mt-2">
+            Slower Vietnam is an AI Professional Services company founded in 2026 and headquartered in Ho Chi Minh City, Vietnam, delivering innovative AI solutions to customers worldwide. We focus on reimagining customer workflows through AI, with customer success, successful execution, and measurable results at the heart of everything we do. We bring together talented people with diverse backgrounds, experiences, and perspectives who take ownership, solve complex challenges, and consistently deliver results that exceed customer expectations.
+          </p>
+          <ul className="mt-3 space-y-2 pl-4">
+            <li><strong>• Our Mission:</strong> We measure our success by the success we create for every customer. Our mission is to deliver cutting-edge technology solutions that create meaningful, lasting value and drive success for our customers beyond what they can achieve on their own.</li>
+            <li><strong>• Our Culture:</strong> We foster a collaborative and inclusive workplace built on ownership, accountability, mutual respect, and a strong commitment to execution. We value diverse perspectives and open communication, while recognizing that successful execution and measurable customer outcomes are what ultimately define our success. We encourage our people to take initiative, overcome challenges, and turn ideas into meaningful results for our customers.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2"><Clock className="w-5 h-5 text-[#00A86B]" /> Work Mode & Location</h3>
+          <ul className="mt-3 space-y-2 text-sm pl-4">
+            <li><strong>• Location:</strong> Based in Vietnam and HCMC</li>
+            <li><strong>• Working Model:</strong> Hybrid model with 3 days a week working in the office during standard working hours or working remote with requirements to travel to office.</li>
+            <li><strong>• Working Hours:</strong> Monday to Friday, 9:00am-6:00pm, with 1–2 hours of overlapping work time in the evening (subject to change based on client requirements).</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">About the Role</h3>
+          <p className="mt-2">We are looking for candidates who demonstrate strength in the following areas:</p>
+          <ul className="mt-2.5 space-y-2 pl-4">
+            <li><strong>• Social Skills:</strong> Demonstrate empathy, humility, honesty, and a strong customer-service mindset. Listen actively, communicate proactively, and collaborate effectively with customers and teammates to understand their needs, build trust, and deliver successful outcomes.</li>
+            <li><strong>• Technical Skills:</strong> Bring the technical expertise required for the role, continuously improve your skills, and apply them to solve real customer challenges.</li>
+            <li><strong>• Execution Skills:</strong> Take ownership, honor commitments, proactively solve problems, and maintain a results-driven, no-excuses mindset to deliver successful outcomes for customers.</li>
+          </ul>
+          <p className="mt-4"><strong>This role:</strong> We are seeking a hands-on Senior Software Engineer (C/C++) who combines strong technical expertise with a focus on building reliable, maintainable, and high-quality software. You will play a key role in designing and developing C/C++ applications, defining technical solutions, improving engineering practices, and ensuring code quality through testing and code reviews. Working closely with the development team and business stakeholders, you will help clarify requirements, plan and deliver technical work, and diagnose and resolve production issues. You will also share knowledge, support other developers, and use AI-powered coding tools responsibly to improve development efficiency while maintaining high standards for code quality, security, and reliability.</p>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Key Responsibilities</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>Actively contribute to the developer community and help improve the team’s engineering practices.</li>
+            <li>Work with the core team and business partners to define scope, estimate effort, and discuss priorities.</li>
+            <li>Use pair programming and code reviews to solve complex problems collaboratively; apply Test-Driven Development (TDD) where appropriate and support continuous integration.</li>
+            <li>Contribute to technical direction and decisions related to product design, software design, and architecture.</li>
+            <li>Share knowledge with teammates, learn from others, and help other engineers develop their skills.</li>
+            <li>Help diagnose and resolve production incidents, identify root causes, and improve tests, code, and systems to prevent similar issues from recurring.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Key Deliverables</h3>
+          <p className="mt-2">As a Senior C/C++ Software Engineer, you will be expected to leverage AI as a core part of your engineering work, develop high-performance geocoding applications, and deliver reliable software solutions that drive successful customer outcomes.</p>
+          <div className="mt-5 space-y-6">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h4 className="font-bold text-slate-900">1. AI-Driven Engineering</h4>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+                <li><strong>AI-Assisted Software Development:</strong> Actively leverage AI-powered tools throughout the software development lifecycle, including technical design, coding, debugging, testing, refactoring, and documentation. Use AI to improve development productivity, code quality, and delivery efficiency.</li>
+                <li><strong>AI Innovation & Continuous Improvement:</strong> Proactively explore and adopt emerging AI technologies to solve engineering challenges and optimize development workflows. Critically evaluate AI-generated outputs and ensure their correctness, security, and reliability before implementation.</li>
+                <li><strong>Responsible AI Use & Security:</strong> Follow company and AI usage policies, security requirements, and data protection standards. Protect confidential and sensitive information when using AI tools. Ensure all AI-generated code is reviewed and validated before integration, including appropriate security, licensing, and intellectual property checks. Remain accountable for the quality, security, and maintainability of all AI-assisted work.</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h4 className="font-bold text-slate-900">2. C/C++ Application Development & Technical Excellence</h4>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+                <li><strong>C/C++ Application Development:</strong> Design, develop, and maintain high-performance applications using C/C++. Write clean, efficient, and maintainable code following modern programming practices and established coding standards.</li>
+                <li><strong>Geocoding & Geospatial Applications:</strong> Develop and enhance application-level features related to geocoding, address processing, geographic coordinates, and location-based data. Ensure application functionality meets customer requirements for accuracy, performance, and reliability.</li>
+                <li><strong>Technical Design & Architecture:</strong> Contribute to application architecture and technical design decisions. Evaluate technical trade-offs, design maintainable components, and ensure solutions meet performance and scalability requirements.</li>
+                <li><strong>Performance Optimization & Memory Management:</strong> Analyze and optimize application performance, memory usage, and resource efficiency. Identify bottlenecks, investigate memory-related issues, and improve application stability.</li>
+                <li><strong>Testing & Software Reliability:</strong> Develop unit and integration tests, investigate defects systematically, and improve test coverage. Apply appropriate testing practices to ensure software correctness, reliability, and maintainability.</li>
+                <li><strong>Secure Software Development:</strong> Strong understanding of secure coding practices, including memory safety, input validation, dependency security, and the ability to identify and address vulnerabilities in C/C++ applications.</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h4 className="font-bold text-slate-900">3. Customer Success & Execution</h4>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+                <li><strong>Customer Requirements & Technical Planning:</strong> Collaborate with customers and cross-functional teams to understand business needs, clarify technical requirements, define expected outcomes, and identify potential risks. Translate requirements into actionable development plans.</li>
+                <li><strong>Ownership & Successful Delivery:</strong> Take ownership of assigned deliverables, proactively address challenges, and follow through on commitments. Deliver reliable, high-quality solutions within agreed timelines, with a strong focus on customer satisfaction and successful execution.</li>
+                <li><strong>Production Support & Problem Solving:</strong> Investigate and resolve application issues, identify root causes, and implement sustainable solutions. Communicate risks and progress transparently, and continuously improve application reliability and customer outcomes.</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h4 className="font-bold text-slate-900">4. Technical Leadership & Collaboration</h4>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+                <li><strong>Technical Leadership & Mentorship:</strong> Contribute to technical decisions, code reviews, and engineering best practices. Share knowledge, mentor other engineers, and support the adoption of effective AI-assisted development practices.</li>
+                <li><strong>Collaboration & Communication:</strong> Demonstrate empathy, humility, and proactive communication when working with customers and teammates. Listen actively, welcome feedback, and collaborate effectively to solve problems and achieve shared goals.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">Qualifications</h3>
+          <div className="mt-4">
+            <h4 className="font-bold text-slate-800">Must Have</h4>
+            <ul className="mt-2 list-disc space-y-2 pl-5 text-sm">
+              <li>7+ years of professional software development experience, with strong hands-on expertise in C/C++ (C++17/20/23) application development.</li>
+              <li>Strong understanding of object-oriented programming, data structures, algorithms, software architecture, and software development methodologies.</li>
+              <li>Experience designing, developing, debugging, and maintaining reliable, high-performance applications, with a solid understanding of memory management and performance optimization.</li>
+              <li>Demonstrated hands-on experience using AI-powered development tools (e.g., Cursor, GitHub Copilot, or Gemini) for coding, debugging, testing, and problem-solving. Ability to evaluate and validate AI-generated outputs and continuously adopt new AI capabilities to improve engineering productivity.</li>
+              <li>Hands-on experience developing, building, debugging, and maintaining C/C++ applications across Windows and Linux environments, with an understanding of platform-specific differences and compatibility challenges.</li>
+              <li>Experience with Test-Driven Development (TDD), automated testing, and continuous integration practices.</li>
+              <li>Strong analytical thinking, proactive problem-solving, and the ability to take ownership of technical challenges and deliver reliable results.</li>
+              <li>Good English communication skills, with the ability to collaborate effectively with customers and international teams.</li>
+              <li>Willingness and ability to travel onsite to the USA for short business trips of approximately 2–3 weeks per trip.</li>
+            </ul>
+          </div>
+          <div className="mt-4">
+            <h4 className="font-bold text-slate-800">Nice to Have</h4>
+            <ul className="mt-2 list-disc space-y-2 pl-5 text-sm">
+              <li>Experience developing geocoding, mapping, or location-based applications.</li>
+              <li>C# skills are a nice to have</li>
+              <li>Hands-on experience with cloud platforms such as Google Cloud Platform (GCP).</li>
+              <li>Experience working directly with international customers, particularly US-based customers.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3 className="text-lg font-extrabold text-slate-900">What Makes a Great Candidate?</h3>
+          <p className="mt-2">We are looking for more than strong technical skills. A great candidate is someone who is passionate about technology, embraces AI, takes ownership, and is committed to delivering exceptional results for customers.</p>
+          <p className="mt-3 font-semibold text-slate-900">You would thrive at Slower if you:</p>
+          <ul className="mt-3 space-y-2 pl-4 text-sm">
+            <li><strong>• Are passionate about AI and continuous learning:</strong> You are curious about emerging AI technologies, actively experiment with new tools, and constantly look for ways to work smarter and improve your skills.</li>
+            <li><strong>• Put customers first:</strong> You genuinely care about understanding customer challenges, demonstrate empathy, and focus on delivering solutions that create meaningful value.</li>
+            <li><strong>• Have low ego and high ownership:</strong> You welcome feedback, admit mistakes, take responsibility for your work, and prioritize finding the best solutions over being right.</li>
+            <li><strong>• Are honest and transparent:</strong> You communicate openly about progress, challenges, and risks, even when the news is difficult.</li>
+            <li><strong>• Are proactive and solution-oriented:</strong> You identify potential problems early, take initiative, and look for practical solutions rather than making excuses.</li>
+            <li><strong>• Honor your commitments:</strong> You follow through on what you promise, take pride in delivering high-quality work, and hold yourself accountable for successful execution.</li>
+            <li><strong>• Enjoy collaboration and complex challenges:</strong> You work well with people from different backgrounds, share knowledge openly, and are motivated by solving difficult engineering problems.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+          <h3 className="text-lg font-extrabold text-slate-900">Benefits</h3>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
+            <li>Paid time off</li>
+            <li>100% Employer Paid Private Health Insurance</li>
+            <li>Company-provided equipment.</li>
+            <li>Work directly with experienced Vietnam and US customers and teams.</li>
+            <li>Join a fast-growing startup where your contributions have significant and real impact.</li>
+          </ul>
+        </div>
+      </div>
+    ),
+  },
+];
+
+// ============================================================================
+// MAIN COMPONENT
+// ============================================================================
+
+export default function SlowerJobPortalPage() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [workplaceFilter, setWorkplaceFilter] = useState("all");
+  const [locationFilter, setLocationFilter] = useState("all");
+  const [departmentFilter, setDepartmentFilter] = useState("all");
+  const [workTypeFilter, setWorkTypeFilter] = useState("all");
+
+  const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
+  
+  // App form states
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [linkedin, setLinkedin] = useState("");
+  const [resumeName, setResumeName] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+
+  const filteredJobs = JOBS_DATA.filter((job) => {
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      job.title.toLowerCase().includes(q) ||
+      job.jdCode.toLowerCase().includes(q) ||
+      job.countryCity.toLowerCase().includes(q);
+    const matchesWorkplace =
+      workplaceFilter === "all" || job.workingModel === workplaceFilter;
+    const matchesLocation =
+      locationFilter === "all" || job.countryCity.includes(locationFilter);
+    const matchesDepartment =
+      departmentFilter === "all" || job.department === departmentFilter;
+    const matchesWorkType =
+      workTypeFilter === "all" || job.positionType === workTypeFilter;
+
+    return (
+      matchesSearch &&
+      matchesWorkplace &&
+      matchesLocation &&
+      matchesDepartment &&
+      matchesWorkType
+    );
+  });
+
+  const handleToggleJob = (jobId: string) => {
+    setExpandedJobId((prev) => (prev === jobId ? null : jobId));
+    setSubmitted(false);
+  };
+
+  const resetFilters = () => {
+    setSearchQuery("");
+    setWorkplaceFilter("all");
+    setLocationFilter("all");
+    setDepartmentFilter("all");
+    setWorkTypeFilter("all");
+  };
+
+  const activeJob = JOBS_DATA.find((j) => j.id === expandedJobId) || null;
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-slate-900 selection:bg-emerald-200 font-sans">
+      {/* ====================================================================
+          PORTAL HEADER
+      ==================================================================== */}
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-[#FAF9F6]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-20 max-w-5xl items-center justify-between px-6">
+          <div className="flex items-center gap-3">
+            <span className="text-2xl font-extrabold tracking-tight text-slate-900">
+              Slower<span className="text-[#00A86B]">.</span>
+            </span>
+            <span className="rounded-full border border-slate-200 bg-white px-3 py-0.5 text-xs font-bold tracking-wider uppercase text-slate-600">
+              Job Portal
+            </span>
+          </div>
+
+          <a
+            href="mailto:careers@slower.vn"
+            className="text-sm font-semibold text-slate-600 transition hover:text-[#00A86B] cursor-pointer hidden sm:block"
+          >
+            careers@slower.vn
+          </a>
+        </div>
+      </header>
+
+      {/* ====================================================================
+          MAIN PORTAL CONTAINER
+      ==================================================================== */}
+      <main className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
+        {/* TOP SEARCH & FILTER SECTION */}
+        <section className="border-b border-slate-200 pb-8">
+          <div className="flex items-baseline justify-between">
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Job Openings
+            </h1>
+            <span className="text-sm font-semibold text-slate-500">
+              {JOBS_DATA.length} jobs
+            </span>
+          </div>
+
+          {/* Search Bar */}
+          <div className="relative mt-6">
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search jobs..."
+              className="w-full rounded-xl border border-slate-300 bg-white py-3.5 pr-4 pl-11 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-[#00A86B] focus:outline-none"
+            />
+          </div>
+
+          {/* 4 Filter Dropdowns */}
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="relative">
+              <select
+                value={workplaceFilter}
+                onChange={(e) => setWorkplaceFilter(e.target.value)}
+                aria-label="Workplace type"
+                className="w-full cursor-pointer appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm font-medium text-slate-700 shadow-sm transition focus:border-[#00A86B] focus:outline-none"
+              >
+                <option value="all">Workplace type</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Remote">Remote</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            </div>
+
+            <div className="relative">
+              <select
+                value={locationFilter}
+                onChange={(e) => setLocationFilter(e.target.value)}
+                aria-label="Location"
+                className="w-full cursor-pointer appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm font-medium text-slate-700 shadow-sm transition focus:border-[#00A86B] focus:outline-none"
+              >
+                <option value="all">Location</option>
+                <option value="Ho Chi Minh City">Vietnam, Ho Chi Minh City</option>
+                <option value="Anywhere">Anywhere in Vietnam</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            </div>
+
+            <div className="relative">
+              <select
+                value={departmentFilter}
+                onChange={(e) => setDepartmentFilter(e.target.value)}
+                aria-label="Department"
+                className="w-full cursor-pointer appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm font-medium text-slate-700 shadow-sm transition focus:border-[#00A86B] focus:outline-none"
+              >
+                <option value="all">Department</option>
+                <option value="Engineering & DevOps">Engineering & DevOps</option>
+                <option value="Finance">Finance</option>
+                <option value="People & Culture">People & Culture</option>
+                <option value="Engineering">Engineering</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            </div>
+
+            <div className="relative">
+              <select
+                value={workTypeFilter}
+                onChange={(e) => setWorkTypeFilter(e.target.value)}
+                aria-label="Work type"
+                className="w-full cursor-pointer appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm font-medium text-slate-700 shadow-sm transition focus:border-[#00A86B] focus:outline-none"
+              >
+                <option value="all">Work type</option>
+                <option value="Regular Full-Time">Regular Full-Time</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            JOB LISTINGS
+        ================================================================== */}
+        <section className="mt-8 space-y-5">
+          {filteredJobs.length === 0 ? (
+            <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center shadow-sm">
+              <p className="text-base font-semibold text-slate-700">
+                No matching positions found.
+              </p>
+              <p className="mt-1 text-sm text-slate-500">
+                Try clearing your search or resetting the filters.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-5 cursor-pointer rounded-full bg-slate-900 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#00A86B]"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            filteredJobs.map((job) => {
+              const isExpanded = expandedJobId === job.id;
+
+              return (
+                <div
+                  key={job.id}
+                  className={`overflow-hidden rounded-3xl border bg-white transition-all ${
+                    isExpanded
+                      ? "border-[#00A86B] shadow-md"
+                      : "border-slate-200 shadow-sm hover:border-slate-300"
+                  }`}
+                >
+                  {/* Job Summary Card (Always Visible) */}
+                  <div className="p-6 sm:p-8">
+                    <div className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-slate-500">
+                      <MapPin className="h-3.5 w-3.5 text-[#00A86B]" />
+                      <span>{job.countryCity}</span>
+                    </div>
+
+                    <div className="mt-2.5 flex items-start justify-between gap-4">
+                      <button
+                        type="button"
+                        onClick={() => handleToggleJob(job.id)}
+                        className="group cursor-pointer text-left focus:outline-none"
+                      >
+                        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-[#00A86B] sm:text-3xl">
+                          {job.title}
+                        </h2>
+                        <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#00A86B]">
+                          {isExpanded ? (
+                            <>
+                              Hide Job Description{" "}
+                              <ChevronUp className="h-3.5 w-3.5" />
+                            </>
+                          ) : (
+                            <>
+                              Click title to view full JD{" "}
+                              <ChevronDown className="h-3.5 w-3.5" />
+                            </>
+                          )}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleJob(job.id)}
+                        className="hidden sm:inline-flex shrink-0 items-center justify-center rounded-full bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-200"
+                      >
+                        {isExpanded ? "Close" : "View Details"}
+                      </button>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-slate-100 pt-4 text-sm text-slate-600">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Briefcase className="h-4 w-4 text-slate-400" />
+                        <strong className="font-semibold text-slate-800">
+                          Position Type:
+                        </strong>{" "}
+                        {job.positionType}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Building2 className="h-4 w-4 text-slate-400" />
+                        <strong className="font-semibold text-slate-800">
+                          Working Model:
+                        </strong>{" "}
+                        {job.workingModel}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="h-4 w-4 text-slate-400" />
+                        <strong className="font-semibold text-slate-800">
+                          Location:
+                        </strong>{" "}
+                        {job.locationShort}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* ==========================================================
+                      EXPANDABLE FULL JD
+                  ========================================================== */}
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.32 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-t border-slate-200 bg-[#FAF9F6]/70 p-6 sm:p-10">
+                          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center">
+                            <div>
+                              <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-extrabold tracking-wider text-[#008A57]">
+                                {job.jdCode}
+                              </span>
+                              <h3 className="mt-2 text-2xl font-extrabold text-slate-900">
+                                {job.title}
+                              </h3>
+                            </div>
+                            <a
+                              href={`#apply-form-${job.id}`}
+                              className="inline-flex items-center justify-center rounded-full bg-[#00A86B] px-7 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#008A57]"
+                            >
+                              Apply for this Role
+                            </a>
+                          </div>
+
+                          {job.fullJD}
+
+                          {/* ==================================================
+                              DIRECT APPLICATION FORM
+                          ================================================== */}
+                          <div
+                            id={`apply-form-${job.id}`}
+                            className="mt-12 rounded-3xl bg-slate-900 p-8 text-white sm:p-10"
+                          >
+                            <h4 className="text-2xl font-extrabold">
+                              Apply for {job.title}
+                            </h4>
+                            <p className="mt-1 text-sm text-slate-300">
+                              Submit your details below and our Talent
+                              Acquisition team will get back to you shortly.
+                            </p>
+
+                            {submitted ? (
+                              <div className="mt-8 rounded-2xl border border-[#00A86B] bg-emerald-950/60 p-8 text-center">
+                                <CheckCircle2 className="mx-auto h-12 w-12 text-[#00A86B]" />
+                                <h5 className="mt-3 text-xl font-bold">
+                                  Application Submitted!
+                                </h5>
+                                <p className="mt-1 text-sm text-slate-300">
+                                  Thank you, <strong>{fullName}</strong>. Your
+                                  application for <strong>{job.title}</strong>{" "}
+                                  has been received.
+                                </p>
+                              </div>
+                            ) : (
+                              <form
+                                onSubmit={(e) => {
+                                  e.preventDefault();
+                                  setSubmitted(true);
+                                }}
+                                className="mt-6 grid gap-5 sm:grid-cols-2"
+                              >
+                                <div>
+                                  <label className="block text-xs font-bold tracking-wider uppercase text-slate-300">
+                                    Full Name *
+                                  </label>
+                                  <input
+                                    type="text"
+                                    required
+                                    value={fullName}
+                                    onChange={(e) =>
+                                      setFullName(e.target.value)
+                                    }
+                                    placeholder="Nguyen Van A"
+                                    className="mt-2 w-full rounded-xl border border-white/20 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-[#00A86B] focus:outline-none"
+                                  />
+                                </div>
+
+                                <div>
+                                  <label className="block text-xs font-bold tracking-wider uppercase text-slate-300">
+                                    Email Address *
+                                  </label>
+                                  <input
+                                    type="email"
+                                    required
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder="you@example.com"
+                                    className="mt-2 w-full rounded-xl border border-white/20 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-[#00A86B] focus:outline-none"
+                                  />
+                                </div>
+
+                                <div>
+                                  <label className="block text-xs font-bold tracking-wider uppercase text-slate-300">
+                                    Phone Number *
+                                  </label>
+                                  <input
+                                    type="tel"
+                                    required
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    placeholder="+84 900 000 000"
+                                    className="mt-2 w-full rounded-xl border border-white/20 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-[#00A86B] focus:outline-none"
+                                  />
+                                </div>
+
+                                <div>
+                                  <label className="block text-xs font-bold tracking-wider uppercase text-slate-300">
+                                    LinkedIn Profile *
+                                  </label>
+                                  <input
+                                    type="text"
+                                    required
+                                    value={linkedin}
+                                    onChange={(e) =>
+                                      setLinkedin(e.target.value)
+                                    }
+                                    placeholder="https://linkedin.com/in/..."
+                                    className="mt-2 w-full rounded-xl border border-white/20 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-[#00A86B] focus:outline-none"
+                                  />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                  <label className="block text-xs font-bold tracking-wider uppercase text-slate-300">
+                                    Resume / CV Upload (PDF, DOCX) *
+                                  </label>
+                                  <label className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/25 bg-slate-950/50 py-6 text-sm text-slate-300 transition hover:border-[#00A86B]">
+                                    <Upload className="h-5 w-5 text-[#00A86B]" />
+                                    <span>
+                                      {resumeName
+                                        ? `Attached: ${resumeName}`
+                                        : "Drop PDF / DOCX here or Browse"}
+                                    </span>
+                                    <input
+                                      type="file"
+                                      accept=".pdf,.doc,.docx"
+                                      required
+                                      onChange={(e) =>
+                                        setResumeName(
+                                          e.target.files?.[0]?.name || null
+                                        )
+                                      }
+                                      className="hidden"
+                                    />
+                                  </label>
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                  <button
+                                    type="submit"
+                                    className="w-full cursor-pointer rounded-full bg-[#00A86B] py-4 text-sm font-bold text-white shadow-lg transition hover:bg-[#008A57]"
+                                  >
+                                    Apply for this Job →
+                                  </button>
+                                </div>
+                              </form>
+                            )}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })
+          )}
+        </section>
+      </main>
+
+      {/* PORTAL FOOTER */}
+      <footer className="mt-20 border-t border-slate-200 bg-white py-12 px-6 text-slate-500">
+        <div className="mx-auto flex max-w-5xl flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
+            <div className="text-xl font-extrabold text-slate-900">
+              Slower<span className="text-[#00A86B]">.</span>
+            </div>
+            <p className="mt-1 text-xs font-semibold text-[#00A86B]">
+              “Move Slower, Build Better”
+            </p>
+          </div>
+          <div className="text-sm">
+            <a href="mailto:careers@slower.vn" className="hover:text-slate-900">
+              careers@slower.vn
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
