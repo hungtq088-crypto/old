@@ -1,0 +1,2365 @@
+"use client";
+
+import React, { Component, useEffect, useMemo, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  FileText,
+  PhoneCall,
+  UserCheck,
+  Code2,
+  HeartHandshake,
+  Award,
+  CheckCircle2,
+  Mail,
+  Linkedin,
+  Facebook,
+  Plus,
+  Minus,
+  Search,
+  X,
+  Copy,
+  Check,
+} from "lucide-react";
+
+// ============================================================================
+// DATA CONFIGURATION
+// ============================================================================
+
+const TOP_ROLES = [
+  "Forward Deployed Engineer",
+  "AI Software Engineer",
+  "Quality Assurance",
+  "Data Analyst",
+  "DevOps Engineer",
+  "Solutions Architect",
+];
+
+const BOTTOM_ROLES = [
+  "HR Manager",
+  "UX/UI Designer",
+  "Business Analyst",
+  "US Bookkeeper",
+  "Talent Acquisition",
+];
+
+const PILLARS = [
+  {
+    num: "01",
+    title: "Build with Cutting-Edge AI",
+    desc: "Explore AI technologies and apply them to real work.",
+  },
+  {
+    num: "02",
+    title: "Work with People Around the World",
+    desc: "Work directly with international colleagues, leaders, and customers.",
+  },
+  {
+    num: "03",
+    title: "Make a Real Impact",
+    desc: "Contribute to real customer projects and may have opportunities for US on-site experience.",
+  },
+  {
+    num: "04",
+    title: "Grow with a Startup",
+    desc: "Grow with Slower and contribute to the company's future",
+  },
+  {
+    num: "05",
+    title: "Learn Through Real Ownership",
+    desc: "Learn, take ownership, and develop their skills through real responsibilities.",
+  },
+  {
+    num: "06",
+    title: "Build Something Great Together",
+    desc: "Slower brings together talented people from different backgrounds to build great things as one team.",
+  },
+];
+
+const TEAM_PHOTOS = [
+  "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80",
+];
+
+const GLOBAL_LOCATIONS = [
+  { id: "us", name: "US", x: 215, y: 185, flag: "🇺🇸" },
+  { id: "india", name: "India", x: 695, y: 245, flag: "🇮🇳" },
+  { id: "china", name: "China", x: 765, y: 195, flag: "🇨🇳" },
+  { id: "vietnam", name: "Vietnam", x: 775, y: 268, flag: "🇻🇳" },
+  { id: "philippines", name: "Philippines", x: 822, y: 278, flag: "🇵🇭" },
+  { id: "australia", name: "Australia", x: 845, y: 395, flag: "🇦🇺" },
+];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      "Working on large-scale geospatial projects has given me the opportunity to tackle complex, data-heavy challenges head-on. Developing the GIS datasets build pipeline and optimizing our core C++ geocode algorithm library showed me how crucial low-level performance is to delivering successful client outcomes. It is deeply rewarding to see how our engineering directly drives precise, real-world solutions, keeping the work dynamic and constantly pushing me to grow technically.",
+    name: "Tuan",
+    role: "Software Engineer",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+  },
+  {
+    quote:
+      "Working with us is a great fit if you enjoy a fast-paced environment where there’s always something happening. You’ll stay connected through regular meetings and have plenty of opportunities to contribute through reports and updates. Things can move quickly at times, so it helps if you’re comfortable with a bit of pressure now and then. Join us if you’re looking for meaningful work, a collaborative rhythm, and a steady sense of momentum.",
+    name: "Brave",
+    role: "Software Engineer",
+    avatar:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+  },
+  {
+    quote:
+      "Slower has been a great place to work and grow. The projects are high-quality and often with big-name clients, which means the standards are real and you learn quickly. The culture is truly customer-centric — decisions start from what the client actually needs rather than what's convenient internally. My co-workers are talented and genuinely friendly; people share knowledge freely and are happy to help when you're stuck. The company is also AI-centric and fast to adopt the newest technology, so you're working with current tools instead of maintaining legacy systems. Overall, a place where you're challenged and supported at the same time.",
+    name: "Dustin",
+    role: "DevOps Engineer",
+    avatar:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80",
+  },
+  {
+    quote:
+      "Working here as a Senior Software Engineer offers a great mix of technical growth and work-life balance. You get to collaborate daily with a strong, talented engineering team while gaining hands-on experience across many different service domains. The engineering culture is also very forward-thinking—integrating the latest AI models into our workflow has significantly boosted our development speed and made jumping into new programming languages effortless. Best of all, everything is centered around the Vietnam timezone, so there are no late-night syncs and everyone stays aligned.",
+    name: "John",
+    role: "Senior Software Engineer",
+    avatar:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
+  },
+];
+
+const WHO_WE_ARE_ACCORDION = [
+  {
+    title: "AI Opportunities",
+    content:
+      "We work with the latest AI technologies and frontier models to automate tasks and solve complex problems. You will have hands-on exposure to real-world AI projects and continuously learn as AI evolves.",
+  },
+  {
+    title: "Collaboration",
+    content:
+      "You will work closely with supportive teammates in an open environment where everyone is always ready to share knowledge and help each other grow.",
+  },
+  {
+    title: "Inclusive Environment",
+    content:
+      "We value people from diverse backgrounds, experiences, and perspectives. We focus on growing our people alongside the success of our customers in a dynamic, evolving environment.",
+  },
+  {
+    title: "True Ownership",
+    content:
+      "At Slower, ownership means having the trust and autonomy to lead your initiatives from concept to execution. We value proactive problem-solving and empower you to deliver impactful results for our global customers.",
+  },
+];
+
+const BENEFITS_LIST = [
+  {
+    id: "leave",
+    title: "Leave",
+    description:
+      "15 days of annual leave, 30 paid sick days per year, and comprehensive statutory leave, including parental, marriage, compassionate, and other leave entitlements.",
+    accentBg: "from-amber-50 to-emerald-50/80",
+  },
+  {
+    id: "health",
+    title: "Health & Well-being",
+    description:
+      "Private health insurance for employees and eligible family members, annual health check-ups, complimentary office lunches, and a well-stocked pantry with free snacks, coffee, tea, and beverages.",
+    accentBg: "from-rose-50/90 to-emerald-50/70",
+  },
+  {
+    id: "flexibility",
+    title: "Working Model Flexibility",
+    description:
+      "Hybrid working arrangements that support flexibility, including additional remote working support.",
+    accentBg: "from-indigo-50/90 to-sky-50/80",
+  },
+  {
+    id: "equipment",
+    title: "Modern Equipment",
+    description:
+      "Stay productive and perform at your best with modern, company-provided equipment designed to support your daily work.",
+    accentBg: "from-slate-100 to-sky-50/90",
+  },
+  {
+    id: "growth",
+    title: "A Growing Startup with Global Impact",
+    description:
+      "Grow personally and professionally through continuous learning, internal training, and hands-on experience with the latest AI technologies. Take ownership, collaborate with global teams, and make a real impact as we grow and innovate.",
+    accentBg: "from-emerald-50 to-teal-50/90",
+  },
+  {
+    id: "global",
+    title: "Global Collaboration & Team Spirit",
+    description:
+      "Collaborate with colleagues across the APAC region and around the world, contribute to international projects, and thrive in a value-driven culture shaped by trust, innovation, and teamwork. Regular team events and engagement initiatives strengthen our global connections.",
+    accentBg: "from-teal-50/90 to-amber-50/70",
+  },
+];
+
+const HIRING_STEPS = [
+  {
+    step: "Step 1",
+    title: "Submit Application",
+    icon: FileText,
+    desc: "We receive your application and send an automatic confirmation email.",
+    expect: "Application confirmation",
+  },
+  {
+    step: "Step 2",
+    title: "TA Screening",
+    icon: PhoneCall,
+    desc: "An initial conversation about your background, experience, career goals, and expectations.",
+    expect: "Initial recruiter conversation",
+  },
+  {
+    step: "Step 3",
+    title: "Company Fit",
+    icon: UserCheck,
+    desc: "A deeper discussion about your professional experience, strengths, achievements, and suitability for the role.",
+    expect: "Experience and role alignment",
+  },
+  {
+    step: "Step 4",
+    title: "Technical Interview",
+    icon: Code2,
+    desc: "An in-depth assessment of your technical expertise, problem-solving skills, and ability to handle real-world scenarios.",
+    expect: "Technical discussion or case study",
+  },
+  {
+    step: "Step 5",
+    title: "Culture Fit",
+    icon: HeartHandshake,
+    desc: "An open conversation about shared values, working styles, collaboration, and long-term development goals.",
+    expect: "Values and working-style alignment",
+  },
+  {
+    step: "Step 6",
+    title: "Offer",
+    icon: Award,
+    desc: "Successful candidates receive a formal employment offer outlining compensation, benefits, and career opportunities.",
+    expect: "Welcome to Slower!",
+  },
+];
+
+const INTERVIEW_SLIDES = [
+  {
+    title: "Understand Slower & Know Yourself",
+    illustration:
+      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+    caption: "Research & Self-Reflection",
+    bullets: [
+      "Learn about Slower, its services, customers, and startup environment before the interview.",
+      "Understand the role and what Slower expects from the candidate.",
+      "Identify what you want from the role and your career at Slower.",
+      "Reflect on your strengths and weaknesses in three areas: Social, Technical, and Execution.",
+      "Consider whether your expectations and working style align with Slower.",
+    ],
+  },
+  {
+    title: "Prepare for Your Virtual Interview",
+    illustration:
+      "https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=800&q=80",
+    caption: "Tech Check & Environment",
+    bullets: [
+      "Test your internet connection, camera, microphone, speakers, and video conferencing software.",
+      "Ensure your camera is at eye level, your face is clearly visible, and lighting is appropriate.",
+      "Choose a quiet, private, and well-lit environment with a clean background.",
+      "Dress professionally as you would for an in-person interview.",
+    ],
+  },
+  {
+    title: "Engage & Communicate Effectively",
+    illustration:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+    caption: "Two-Way Dialogue",
+    bullets: [
+      "Keep your camera on throughout the interview unless instructed otherwise.",
+      "Maintain good posture and look directly at the camera when speaking.",
+      "Listen carefully and provide clear, thoughtful, and relevant answers.",
+      "Communicate openly and honestly with the interviewer. Remember that the interview is a two-way evaluation.",
+    ],
+  },
+  {
+    title: "Manage Time & Handle Unexpected Situations",
+    illustration:
+      "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
+    caption: "Punctuality & Readiness",
+    bullets: [
+      "Join the meeting a few minutes before the scheduled time.",
+      "Keep your phone nearby and check your email for important updates.",
+      "Confirm your attendance with the interviewer via email or text after joining.",
+      "If you are delayed or need to reschedule, notify the interviewer or recruiter as soon as possible.",
+    ],
+  },
+  {
+    title: "Follow Up & Learn from Your Interview",
+    illustration:
+      "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80",
+    caption: "Post-Interview Growth",
+    bullets: [
+      "Send a thank-you email to the interviewer within 24 hours (if any)",
+      "If the opportunity is not the right fit, communicate your decision professionally.",
+      "Use every interview as an opportunity to learn and improve.",
+    ],
+  },
+];
+
+/**
+ * Approved 14 Candidate FAQ items for Slower (01 to 14).
+ */
+const FAQ_DATA = [
+  {
+    id: "faq-01",
+    number: "01",
+    question: "What is the working culture like at Slower?",
+    paragraphs: [
+      "We foster an inclusive, high-performance work environment built on openness, mutual respect, empathy, and active listening.",
+      "We value diverse perspectives, take ownership of our commitments, and work together to turn ideas into practical actions and measurable results.",
+      "We are committed to delivering high-quality outcomes, supporting our customers, and continuously striving to exceed their expectations.",
+    ],
+    cta: {
+      label: "Learn more about our culture",
+      href: "#about",
+    },
+  },
+  {
+    id: "faq-02",
+    number: "02",
+    question: "What career opportunities are available at Slower?",
+    paragraphs: [
+      "You can explore our current job openings and find opportunities that match your skills and career goals.",
+    ],
+    cta: {
+      label: "Explore current job openings",
+      href: "/jobs",
+    },
+  },
+  {
+    id: "faq-03",
+    number: "03",
+    question: "Can I apply if I don't meet all the job requirements?",
+    paragraphs: [
+      "Absolutely!",
+      "We understand that not every candidate will meet every requirement for a role. If you have relevant experience, a willingness to learn, and the right mindset, we encourage you to apply.",
+      "We value growth potential, problem-solving abilities, and the ability to learn, contribute, and grow alongside the team.",
+    ],
+  },
+  {
+    id: "faq-04",
+    number: "04",
+    question: "What are the steps in Slower's recruitment process?",
+    paragraphs: [
+      "Find out more about our recruitment process below. The exact process may vary depending on the position and level of the role.",
+    ],
+    cta: {
+      label: "Interview Process",
+      href: "#interview-process",
+    },
+  },
+  {
+    id: "faq-05",
+    number: "05",
+    question: "When can I expect to receive feedback after an interview?",
+    paragraphs: [
+      "We typically provide interview feedback within 2–3 days after your interview.",
+      "If we need more time for further evaluation or internal discussions, our recruitment team will proactively keep you updated on your application status.",
+    ],
+  },
+  {
+    id: "faq-06",
+    number: "06",
+    question:
+      "How long should I wait before reapplying if my application is unsuccessful?",
+    paragraphs: [
+      "You may reapply to Slower after 6 months from your previous application.",
+      "We encourage you to use this time to strengthen relevant skills, gain additional experience, and continue exploring suitable opportunities at Slower.",
+    ],
+  },
+  {
+    id: "faq-07",
+    number: "07",
+    question: "Where is Slower's office located?",
+    paragraphs: [
+      "Slower Vietnam is based in Ho Chi Minh City, Vietnam. Our team currently works fully remotely, with opportunities for in-person meetings and collaboration when needed.",
+    ],
+  },
+  {
+    id: "faq-08",
+    number: "08",
+    question: "What are the standard working hours at Slower?",
+    paragraphs: [
+      "Our standard working week is Monday to Friday. However, we focus on work outcomes and quality rather than fixed working hours.",
+      "Depending on your role and project requirements, you may need to adjust your schedule to collaborate with international teams.",
+    ],
+  },
+  {
+    id: "faq-09",
+    number: "09",
+    question: "Will I need to work across different time zones?",
+    paragraphs: [
+      "Yes, depending on your role and project requirements.",
+      "As we regularly collaborate with colleagues in the US and international customers, some meetings and collaboration activities may require overlapping working hours with the US-based team.",
+    ],
+  },
+  {
+    id: "faq-10",
+    number: "10",
+    question: "Does Slower offer remote working arrangements?",
+    paragraphs: [
+      "Yes! Currently, our entire team works remotely (Work from Home).",
+      "We believe a flexible working environment helps employees maintain productivity, collaborate effectively, and achieve a better work-life balance.",
+    ],
+  },
+  {
+    id: "faq-11",
+    number: "11",
+    question:
+      "Will I have opportunities to work with international teams or customers?",
+    paragraphs: [
+      "Yes! At Slower, you will have opportunities to work directly with international customers and collaborate closely with our US-based team.",
+      "This will give you exposure to an international working environment, opportunities to work across different business contexts, and the chance to develop your cross-cultural communication and collaboration skills.",
+    ],
+  },
+  {
+    id: "faq-12",
+    number: "12",
+    question: "What tools and technologies does Slower use?",
+    paragraphs: [
+      "AI is at the center of how Slower operates and works.",
+      "We encourage our team to actively adopt AI-powered tools to improve productivity, streamline workflows, solve problems, and deliver better results.",
+      "In particular, Slower invests in licensed AI tools and platforms for employees to use in their work. We want every team member to make the most of AI, not just as a supporting tool, but as an essential part of how we think, build, and execute.",
+    ],
+  },
+  {
+    id: "faq-13",
+    number: "13",
+    question: "What benefits does Slower offer?",
+    paragraphs: [
+      "Slower aims to create a supportive work environment where every team member feels valued, receives the support they need, and has opportunities for long-term growth.",
+    ],
+    cta: {
+      label: "Find out more about our employee benefits",
+      href: "#benefits",
+    },
+  },
+  {
+    id: "faq-14",
+    number: "14",
+    question: "What level of English proficiency is required at Slower?",
+    paragraphs: [
+      "English communication skills are essential at Slower, as our employees regularly collaborate with our US-based team and work directly with international customers.",
+      "Candidates are expected to communicate effectively in English when discussing work-related matters, participating in meetings, presenting ideas, sharing opinions, and communicating directly with customers.",
+    ],
+  },
+];
+
+// ============================================================================
+// UTILITIES & ERROR BOUNDARY
+// ============================================================================
+
+class FaqErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="border-t border-slate-200 bg-[#FAF9F6] py-16 px-6 text-center text-sm text-slate-600">
+          Unable to display the Candidate FAQ section right now.
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+async function copyTextWithFallback(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+
+  try {
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.setAttribute("readonly", "");
+    textArea.style.position = "fixed";
+    textArea.style.opacity = "0";
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textArea);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ============================================================================
+// PROMINENT 3D ILLUSTRATION SHOWCASE COMPONENT FOR BENEFITS
+// ============================================================================
+
+function Benefit3DArtwork({ id }) {
+  switch (id) {
+    case "leave":
+      return (
+        <svg
+          viewBox="0 0 220 180"
+          className="h-36 w-44 drop-shadow-[0_14px_20px_rgba(15,23,42,0.14)]"
+        >
+          <defs>
+            <linearGradient id="suitcaseBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#34D399" />
+              <stop offset="55%" stopColor="#10B981" />
+              <stop offset="100%" stopColor="#047857" />
+            </linearGradient>
+            <linearGradient id="suitcaseSide" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#059669" />
+              <stop offset="100%" stopColor="#064E3B" />
+            </linearGradient>
+            <linearGradient id="sunSphere" x1="0.2" y1="0.1" x2="0.9" y2="0.9">
+              <stop offset="0%" stopColor="#FEF08A" />
+              <stop offset="55%" stopColor="#FACC15" />
+              <stop offset="100%" stopColor="#D97706" />
+            </linearGradient>
+            <linearGradient id="calCard" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#E2E8F0" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="158" rx="72" ry="12" fill="#0F172A" opacity="0.08" />
+          <circle cx="164" cy="46" r="24" fill="url(#sunSphere)" />
+          <circle cx="156" cy="38" r="6" fill="#FFFFFF" opacity="0.55" />
+          <path
+            d="M82 54V36C82 31.5817 85.5817 28 90 28H118C122.418 28 126 31.5817 126 36V54"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+          <rect x="58" y="52" width="98" height="92" rx="20" fill="url(#suitcaseSide)" />
+          <rect x="50" y="52" width="96" height="92" rx="20" fill="url(#suitcaseBody)" />
+          <path
+            d="M66 58H130"
+            stroke="#A7F3D0"
+            strokeWidth="3"
+            strokeLinecap="round"
+            opacity="0.7"
+          />
+          <rect x="70" y="52" width="10" height="92" fill="#065F46" opacity="0.45" />
+          <rect x="116" y="52" width="10" height="92" fill="#065F46" opacity="0.45" />
+          <g transform="translate(118, 86) rotate(-6)">
+            <rect x="0" y="0" width="58" height="54" rx="12" fill="url(#calCard)" />
+            <path
+              d="M0 12C0 5.37258 5.37258 0 12 0H46C52.6274 0 58 5.37258 58 12V16H0V12Z"
+              fill="#F97316"
+            />
+            <text x="29" y="40" textAnchor="middle" fill="#0F172A" fontSize="18" fontWeight="800">
+              15d
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "health":
+      return (
+        <svg
+          viewBox="0 0 220 180"
+          className="h-36 w-44 drop-shadow-[0_14px_20px_rgba(15,23,42,0.14)]"
+        >
+          <defs>
+            <linearGradient id="shieldFront" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#6EE7B7" />
+              <stop offset="50%" stopColor="#10B981" />
+              <stop offset="100%" stopColor="#047857" />
+            </linearGradient>
+            <linearGradient id="heartGloss" x1="0.2" y1="0.1" x2="0.9" y2="0.9">
+              <stop offset="0%" stopColor="#FDA4AF" />
+              <stop offset="45%" stopColor="#F43F5E" />
+              <stop offset="100%" stopColor="#BE123C" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="160" rx="68" ry="11" fill="#0F172A" opacity="0.08" />
+          <path
+            d="M114 22L168 42V86C168 122 144 146 114 156C84 146 60 122 60 86V42L114 22Z"
+            fill="#065F46"
+          />
+          <path
+            d="M108 20L162 40V84C162 120 138 144 108 154C78 144 54 120 54 84V40L108 20Z"
+            fill="url(#shieldFront)"
+          />
+          <path
+            d="M108 32L150 48V83C150 112 131 131 108 140C85 131 66 112 66 83V48L108 32Z"
+            fill="#FFFFFF"
+            opacity="0.92"
+          />
+          <path
+            d="M108 112C108 112 80 94 80 76C80 67.5 86.8 61 95 61C100.8 61 105.8 64.2 108 69C110.2 64.2 115.2 61 121 61C129.2 61 136 67.5 136 76C136 94 108 112 108 112Z"
+            fill="url(#heartGloss)"
+          />
+          <ellipse
+            cx="92"
+            cy="72"
+            rx="4"
+            ry="2.5"
+            transform="rotate(-25 92 72)"
+            fill="#FFFFFF"
+            opacity="0.65"
+          />
+          <g transform="translate(142, 102)">
+            <rect x="0" y="0" width="42" height="42" rx="14" fill="#FFFFFF" />
+            <rect x="18" y="10" width="6" height="22" rx="3" fill="#10B981" />
+            <rect x="10" y="18" width="22" height="6" rx="3" fill="#10B981" />
+          </g>
+        </svg>
+      );
+
+    case "flexibility":
+      return (
+        <svg
+          viewBox="0 0 220 180"
+          className="h-36 w-44 drop-shadow-[0_14px_20px_rgba(15,23,42,0.14)]"
+        >
+          <defs>
+            <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#818CF8" />
+              <stop offset="100%" stopColor="#4338CA" />
+            </linearGradient>
+            <linearGradient id="homeRoof" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FBBF24" />
+              <stop offset="100%" stopColor="#EA580C" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="158" rx="76" ry="11" fill="#0F172A" opacity="0.08" />
+          <g transform="translate(30, 34)">
+            <rect x="6" y="18" width="38" height="34" rx="8" fill="#FEF3C7" />
+            <path d="M2 20L25 2L48 20H2Z" fill="url(#homeRoof)" />
+            <rect x="20" y="34" width="10" height="18" rx="3" fill="#D97706" />
+          </g>
+          <g transform="translate(144, 28)">
+            <rect x="0" y="0" width="42" height="54" rx="10" fill="#E0E7FF" />
+            <rect x="10" y="10" width="8" height="8" rx="2" fill="#4F46E5" />
+            <rect x="24" y="10" width="8" height="8" rx="2" fill="#4F46E5" />
+            <rect x="10" y="24" width="8" height="8" rx="2" fill="#4F46E5" />
+            <rect x="24" y="24" width="8" height="8" rx="2" fill="#4F46E5" />
+          </g>
+          <rect x="58" y="64" width="104" height="68" rx="12" fill="#1E293B" />
+          <rect x="64" y="70" width="92" height="56" rx="8" fill="url(#screenGrad)" />
+          <circle cx="94" cy="96" r="12" fill="#A5B4FC" />
+          <circle cx="126" cy="96" r="12" fill="#34D399" />
+          <path d="M44 132H176L168 144H52L44 132Z" fill="#CBD5E1" />
+        </svg>
+      );
+
+    case "equipment":
+      return (
+        <svg
+          viewBox="0 0 220 180"
+          className="h-36 w-44 drop-shadow-[0_14px_20px_rgba(15,23,42,0.14)]"
+        >
+          <defs>
+            <linearGradient id="displayGlass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="50%" stopColor="#0284C7" />
+              <stop offset="100%" stopColor="#1E3A8A" />
+            </linearGradient>
+            <linearGradient id="standMetal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#E2E8F0" />
+              <stop offset="100%" stopColor="#94A3B8" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="160" rx="74" ry="11" fill="#0F172A" opacity="0.08" />
+          <rect x="96" y="114" width="28" height="30" fill="url(#standMetal)" />
+          <rect x="76" y="140" width="68" height="8" rx="4" fill="#CBD5E1" />
+          <rect x="42" y="28" width="136" height="90" rx="16" fill="#0F172A" />
+          <rect x="48" y="34" width="124" height="78" rx="11" fill="url(#displayGlass)" />
+          <rect x="60" y="46" width="54" height="34" rx="6" fill="#FFFFFF" opacity="0.9" />
+          <rect x="66" y="54" width="30" height="4" rx="2" fill="#0284C7" />
+          <rect x="66" y="62" width="40" height="4" rx="2" fill="#94A3B8" />
+          <rect x="122" y="46" width="38" height="54" rx="6" fill="#0F172A" opacity="0.65" />
+          <circle cx="141" cy="68" r="10" fill="#34D399" />
+        </svg>
+      );
+
+    case "growth":
+      return (
+        <svg
+          viewBox="0 0 220 180"
+          className="h-36 w-44 drop-shadow-[0_14px_20px_rgba(15,23,42,0.14)]"
+        >
+          <defs>
+            <linearGradient id="rocketBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#E2E8F0" />
+            </linearGradient>
+            <linearGradient id="rocketNose" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#34D399" />
+              <stop offset="100%" stopColor="#059669" />
+            </linearGradient>
+            <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#FDE047" />
+              <stop offset="100%" stopColor="#F97316" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="160" rx="72" ry="11" fill="#0F172A" opacity="0.08" />
+          <rect x="44" y="108" width="22" height="38" rx="6" fill="#A7F3D0" />
+          <rect x="74" y="88" width="22" height="58" rx="6" fill="#6EE7B7" />
+          <rect x="150" y="72" width="22" height="74" rx="6" fill="#34D399" />
+          <g transform="translate(112, 82) rotate(22)">
+            <path d="M-22 24L-36 42H-16Z" fill="#059669" />
+            <path d="M22 24L36 42H16Z" fill="#059669" />
+            <path
+              d="M0 -54C18 -34 24 -8 22 32H-22C-24 -8 -18 -34 0 -54Z"
+              fill="url(#rocketBody)"
+            />
+            <path
+              d="M0 -54C10 -42 15 -30 17 -20H-17C-15 -30 -10 -42 0 -54Z"
+              fill="url(#rocketNose)"
+            />
+            <circle cx="0" cy="-2" r="10" fill="#0F172A" />
+            <circle cx="0" cy="-2" r="6" fill="#38BDF8" />
+            <path d="M-12 34L0 62L12 34H-12Z" fill="url(#flameGrad)" />
+          </g>
+        </svg>
+      );
+
+    default:
+      return (
+        <svg
+          viewBox="0 0 220 180"
+          className="h-36 w-44 drop-shadow-[0_14px_20px_rgba(15,23,42,0.14)]"
+        >
+          <defs>
+            <radialGradient id="globeSphere" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#5EEAD4" />
+              <stop offset="55%" stopColor="#0D9488" />
+              <stop offset="100%" stopColor="#115E59" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="110" cy="160" rx="68" ry="11" fill="#0F172A" opacity="0.08" />
+          <circle cx="110" cy="88" r="54" fill="url(#globeSphere)" />
+          <ellipse
+            cx="110"
+            cy="88"
+            rx="54"
+            ry="20"
+            fill="none"
+            stroke="#CCFBF1"
+            strokeWidth="2"
+            opacity="0.55"
+          />
+          <ellipse
+            cx="110"
+            cy="88"
+            rx="24"
+            ry="54"
+            fill="none"
+            stroke="#CCFBF1"
+            strokeWidth="2"
+            opacity="0.55"
+          />
+          <ellipse
+            cx="110"
+            cy="88"
+            rx="82"
+            ry="24"
+            transform="rotate(-18 110 88)"
+            fill="none"
+            stroke="#FACC15"
+            strokeWidth="4"
+          />
+          <circle cx="42" cy="108" r="9" fill="#FACC15" stroke="#FFFFFF" strokeWidth="3" />
+          <circle cx="176" cy="66" r="9" fill="#34D399" stroke="#FFFFFF" strokeWidth="3" />
+          <circle cx="114" cy="46" r="7" fill="#FFFFFF" />
+        </svg>
+      );
+  }
+}
+
+// ============================================================================
+// CANDIDATE FAQ SECTION (UNBOXED, SPACIOUS & UNIFIED COLOR PALETTE)
+// ============================================================================
+
+export function CandidateFaqSection() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedId, setSelectedId] = useState("faq-01");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [previewToast, setPreviewToast] = useState(null);
+
+  const searchInputRef = useRef(null);
+  const questionListContainerRef = useRef(null);
+  const questionBtnRefs = useRef({});
+  const copyTimerRef = useRef(null);
+  const toastTimerRef = useRef(null);
+  const isInitialMountRef = useRef(true);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const filteredFaqs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return FAQ_DATA;
+
+    return FAQ_DATA.filter(
+      (item) =>
+        item.number.includes(q) ||
+        item.question.toLowerCase().includes(q) ||
+        item.paragraphs.some((p) => p.toLowerCase().includes(q)) ||
+        (item.cta && item.cta.label.toLowerCase().includes(q))
+    );
+  }, [searchQuery]);
+
+  useEffect(() => {
+    if (filteredFaqs.length === 0) return;
+    const stillVisible = filteredFaqs.some((item) => item.id === selectedId);
+    if (!stillVisible) {
+      setSelectedId(filteredFaqs[0].id);
+    }
+  }, [filteredFaqs, selectedId]);
+
+  const currentIndex = useMemo(() => {
+    const idx = filteredFaqs.findIndex((item) => item.id === selectedId);
+    return idx >= 0 ? idx : 0;
+  }, [filteredFaqs, selectedId]);
+
+  const activeFaq = filteredFaqs[currentIndex] || null;
+
+  useEffect(() => {
+    if (isInitialMountRef.current) {
+      isInitialMountRef.current = false;
+      return;
+    }
+    if (!activeFaq) return;
+    const container = questionListContainerRef.current;
+    const btnEl = questionBtnRefs.current[activeFaq.id];
+
+    if (
+      container &&
+      btnEl &&
+      container.scrollHeight > container.clientHeight
+    ) {
+      const btnTop = btnEl.offsetTop;
+      const btnBottom = btnTop + btnEl.offsetHeight;
+      const viewTop = container.scrollTop;
+      const viewBottom = viewTop + container.clientHeight;
+
+      if (btnTop < viewTop) {
+        container.scrollTo({ top: btnTop, behavior: "smooth" });
+      } else if (btnBottom > viewBottom) {
+        container.scrollTo({
+          top: btnBottom - container.clientHeight,
+          behavior: "smooth",
+        });
+      }
+    }
+  }, [activeFaq]);
+
+  const handlePrev = () => {
+    if (filteredFaqs.length <= 1) return;
+    const prevIdx =
+      (currentIndex - 1 + filteredFaqs.length) % filteredFaqs.length;
+    setSelectedId(filteredFaqs[prevIdx].id);
+  };
+
+  const handleNext = () => {
+    if (filteredFaqs.length <= 1) return;
+    const nextIdx = (currentIndex + 1) % filteredFaqs.length;
+    setSelectedId(filteredFaqs[nextIdx].id);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = document.activeElement?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea") return;
+      if (filteredFaqs.length <= 1) return;
+
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        setSelectedId((prevId) => {
+          const idx = filteredFaqs.findIndex((item) => item.id === prevId);
+          const safeIdx = idx >= 0 ? idx : 0;
+          return filteredFaqs[(safeIdx + 1) % filteredFaqs.length].id;
+        });
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        setSelectedId((prevId) => {
+          const idx = filteredFaqs.findIndex((item) => item.id === prevId);
+          const safeIdx = idx >= 0 ? idx : 0;
+          return filteredFaqs[
+            (safeIdx - 1 + filteredFaqs.length) % filteredFaqs.length
+          ].id;
+        });
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [filteredFaqs]);
+
+  const handleCopyEmail = async () => {
+    await copyTextWithFallback("careers@slower.vn");
+    setCopiedEmail(true);
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedEmail(false);
+    }, 2000);
+  };
+
+  const handlePreviewCtaClick = (e, cta) => {
+    e.preventDefault();
+
+    const anchorMap = {
+      "#about": "#who-we-are",
+      "/jobs": "#positions",
+      "#interview-process": "#hiring-process",
+      "#benefits": "#benefits",
+    };
+
+    const targetSelector = anchorMap[cta.href] || cta.href;
+    if (targetSelector && targetSelector.startsWith("#")) {
+      const targetEl = document.querySelector(targetSelector);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    setPreviewToast({
+      label: cta.label,
+      href: targetSelector,
+    });
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
+      setPreviewToast(null);
+    }, 3200);
+  };
+
+  const totalCount = FAQ_DATA.length;
+  const activeGlobalNumber = activeFaq ? parseInt(activeFaq.number, 10) : 0;
+  const progressPercent = activeFaq
+    ? Math.round((activeGlobalNumber / totalCount) * 100)
+    : 0;
+
+  return (
+    <section
+      id="candidate-faq"
+      aria-labelledby="candidate-faq-heading"
+      className="border-t border-slate-200 bg-[#FAF9F6] py-24 px-6 text-slate-900"
+    >
+      <div className="mx-auto max-w-6xl">
+        {/* 1. OPEN HEADER ROW */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+              <span
+                aria-hidden="true"
+                className="h-2.5 w-2.5 shrink-0 rounded-full bg-yellow-400"
+              />
+              FAQ FOR CANDIDATES
+            </span>
+
+            <h2
+              id="candidate-faq-heading"
+              className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
+            >
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-2 text-slate-600">
+              Everything you need to know about building your career at Slower.
+            </p>
+          </div>
+
+          {/* Live Keyword Search Pill */}
+          <div className="w-full shrink-0 lg:w-96">
+            <div className="relative">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400"
+              />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search a question..."
+                aria-label="Search candidate frequently asked questions"
+                className="w-full rounded-full border border-slate-300 bg-white py-3 pr-20 pl-11 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-[#00A86B] focus:outline-none"
+              />
+
+              {searchQuery.trim() !== "" && (
+                <div className="absolute top-1/2 right-3 flex -translate-y-1/2 items-center gap-1.5">
+                  <span className="rounded-full border border-[#00A86B]/30 bg-emerald-50 px-2 py-0.5 font-mono text-xs font-bold text-[#00A86B]">
+                    {filteredFaqs.length}/{totalCount}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      searchInputRef.current?.focus();
+                    }}
+                    aria-label="Clear search"
+                    className="cursor-pointer rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* 2. SPACIOUS UNBOXED MASTER-DETAIL LAYOUT */}
+        {filteredFaqs.length === 0 ? (
+          <div className="mt-14 flex flex-col items-center justify-center border-y border-slate-200 py-20 text-center">
+            <p className="text-base font-semibold text-slate-700">
+              No matching questions found for &ldquo;{searchQuery}&rdquo;.
+            </p>
+            <p className="mt-1.5 text-sm text-slate-500">
+              Try searching keywords like &ldquo;remote&rdquo;, &ldquo;AI&rdquo;,
+              &ldquo;feedback&rdquo;, or &ldquo;English&rdquo;.
+            </p>
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#00A86B]/40 bg-emerald-50 px-5 py-2.5 text-xs font-bold text-[#008A57] transition hover:bg-[#00A86B] hover:text-white"
+            >
+              Clear search
+            </button>
+          </div>
+        ) : (
+          <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
+            {/* LEFT COLUMN: Open Question Selector (01 - 14) */}
+            <div
+              ref={questionListContainerRef}
+              role="listbox"
+              aria-label="Candidate FAQ Questions"
+              className="slower-faq-scroll relative max-h-[300px] divide-y divide-slate-200 overflow-y-auto border-y border-slate-200 lg:col-span-5 lg:max-h-none lg:overflow-visible"
+            >
+              {filteredFaqs.map((item) => {
+                const isSelected = activeFaq && activeFaq.id === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    ref={(el) => {
+                      questionBtnRefs.current[item.id] = el;
+                    }}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => setSelectedId(item.id)}
+                    className={`group relative flex w-full cursor-pointer items-center justify-between gap-3.5 px-4 py-4 text-left transition-colors sm:px-5 ${
+                      isSelected
+                        ? "bg-emerald-50/70 text-slate-950"
+                        : "text-slate-600 hover:bg-white/70 hover:text-slate-900"
+                    }`}
+                  >
+                    {isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-0 bottom-0 left-0 w-1 bg-[#00A86B]"
+                      />
+                    )}
+
+                    <div className="flex min-w-0 items-baseline gap-3">
+                      <span
+                        className={`shrink-0 font-mono text-xs transition-colors ${
+                          isSelected
+                            ? "font-extrabold text-[#00A86B]"
+                            : "font-semibold text-slate-400 group-hover:text-slate-600"
+                        }`}
+                      >
+                        {item.number}.
+                      </span>
+                      <span
+                        className={`text-sm leading-snug transition-colors sm:text-[15px] ${
+                          isSelected ? "font-bold text-slate-950" : "font-medium"
+                        }`}
+                      >
+                        {item.question}
+                      </span>
+                    </div>
+
+                    <ChevronRight
+                      aria-hidden="true"
+                      className={`h-4 w-4 shrink-0 transition-all duration-200 ${
+                        isSelected
+                          ? "translate-x-0 text-[#00A86B] opacity-100"
+                          : "-translate-x-1 text-slate-400 opacity-0 group-hover:translate-x-0 group-hover:opacity-70"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* RIGHT COLUMN: Sticky Open Reading Pane */}
+            <div className="lg:sticky lg:top-28 lg:col-span-7">
+              {activeFaq && (
+                <div key={activeFaq.id} className="slower-answer-fade">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-xs font-extrabold uppercase tracking-widest text-[#00A86B]">
+                      QUESTION {activeFaq.number} / {totalCount}
+                    </span>
+
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-1.5 w-28 overflow-hidden rounded-full bg-slate-200 sm:w-36">
+                        <div
+                          style={{ width: `${progressPercent}%` }}
+                          className="h-full rounded-full bg-[#00A86B] transition-all duration-300"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <h3 className="mt-4 text-2xl leading-snug font-extrabold text-slate-900 sm:text-3xl">
+                    {activeFaq.question}
+                  </h3>
+
+                  <div
+                    aria-hidden="true"
+                    className="my-6 h-px w-full bg-gradient-to-r from-[#00A86B]/50 via-slate-200 to-transparent"
+                  />
+
+                  <div className="space-y-4 text-base leading-relaxed text-slate-600 sm:text-[17px]">
+                    {activeFaq.paragraphs.map((paragraph, idx) => (
+                      <p key={idx}>{paragraph}</p>
+                    ))}
+                  </div>
+
+                  {activeFaq.cta && (
+                    <div className="mt-7">
+                      <a
+                        href={activeFaq.cta.href}
+                        onClick={(e) => handlePreviewCtaClick(e, activeFaq.cta)}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#00A86B]/40 bg-emerald-50 px-5 py-2.5 text-sm font-bold text-[#008A57] transition-all hover:bg-[#00A86B] hover:text-white"
+                      >
+                        <span>{activeFaq.cta.label}</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </a>
+                    </div>
+                  )}
+
+                  {/* Bottom TA Contact + Prev / Next Navigation */}
+                  <div className="mt-10 flex flex-col gap-5 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                      <span className="font-medium text-slate-500">
+                        Still have questions?
+                      </span>
+                      <a
+                        href="mailto:careers@slower.vn"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-sm transition hover:border-[#00A86B] hover:text-[#00A86B]"
+                      >
+                        <Mail className="h-3.5 w-3.5 text-[#00A86B]" />
+                        <span>careers@slower.vn</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        aria-label="Copy email address"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition hover:border-slate-400 hover:text-slate-900"
+                      >
+                        {copiedEmail ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#00A86B]" />
+                            <span className="font-bold text-[#00A86B]">
+                              Copied
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        disabled={filteredFaqs.length <= 1}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:bg-slate-900 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        <span>Prev</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        disabled={filteredFaqs.length <= 1}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#00A86B] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#008A57] disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <span>Next</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Contextual Navigation Toast */}
+      <div
+        aria-live="polite"
+        className={`fixed right-6 bottom-6 z-50 transition-all duration-300 ${
+          previewToast
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-3 opacity-0"
+        }`}
+      >
+        {previewToast && (
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-900 px-4 py-3 text-xs font-medium text-white shadow-xl">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00A86B]" />
+            <div>
+              <span className="text-slate-300">Navigated to </span>
+              <span className="font-bold text-white">{previewToast.label}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPreviewToast(null)}
+              aria-label="Dismiss notification"
+              className="ml-1 cursor-pointer rounded-full p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// MAIN SLOWER CAREERS PAGE COMPONENT
+// ============================================================================
+
+export default function SlowerCareersPage() {
+  const [hoveredCountry, setHoveredCountry] = useState(null);
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [openWhoIndex, setOpenWhoIndex] = useState(0);
+  const [activeStepTooltip, setActiveStepTooltip] = useState(null);
+  const [guideSlide, setGuideSlide] = useState(0);
+  const [downloadNotice, setDownloadNotice] = useState(false);
+  const [rating, setRating] = useState(5);
+  const [surveySubmitted, setSurveySubmitted] = useState(false);
+
+  const benefitsRowRef = useRef(null);
+  const downloadTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (downloadTimerRef.current) {
+        window.clearTimeout(downloadTimerRef.current);
+      }
+    };
+  }, []);
+
+  const scrollBenefits = (dir) => {
+    if (!benefitsRowRef.current) return;
+    const distance = dir === "left" ? -560 : 560;
+    benefitsRowRef.current.scrollBy({ left: distance, behavior: "smooth" });
+  };
+
+  const nextSlide = () =>
+    setGuideSlide((prev) => (prev + 1) % INTERVIEW_SLIDES.length);
+  const prevSlide = () =>
+    setGuideSlide(
+      (prev) => (prev - 1 + INTERVIEW_SLIDES.length) % INTERVIEW_SLIDES.length
+    );
+
+  const handleDownloadGuide = () => {
+    setDownloadNotice(true);
+    if (downloadTimerRef.current) {
+      window.clearTimeout(downloadTimerRef.current);
+    }
+    downloadTimerRef.current = window.setTimeout(() => {
+      setDownloadNotice(false);
+    }, 3500);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-slate-900 selection:bg-emerald-200">
+      {/* ====================================================================
+          HEADER / NAVIGATION
+      ==================================================================== */}
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#FAF9F6]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
+          <a href="#" className="text-2xl font-extrabold tracking-tight">
+            Slower<span className="text-[#00A86B]">.</span>
+          </a>
+
+          <nav className="hidden gap-6 text-sm font-semibold text-slate-600 lg:flex">
+            <a href="#positions" className="hover:text-slate-950">
+              Our Positions
+            </a>
+            <a href="#global-team" className="hover:text-slate-950">
+              Our Teams
+            </a>
+            <a href="#who-we-are" className="hover:text-slate-950">
+              Who We Are
+            </a>
+            <a href="#benefits" className="hover:text-slate-950">
+              Benefits
+            </a>
+            <a href="#hiring-process" className="hover:text-slate-950">
+              Hiring Process
+            </a>
+            <a href="#interview-guide" className="hover:text-slate-950">
+              Interview Guide
+            </a>
+            <a href="#candidate-faq" className="hover:text-slate-950">
+              FAQ
+            </a>
+          </nav>
+
+          <a
+            href="https://jobs.slower.vn"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#00A86B]"
+          >
+            Join Us <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      </header>
+
+      {/* ====================================================================
+          1. HERO SECTION
+      ==================================================================== */}
+      <section className="px-6 pt-20 pb-16 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-4xl"
+        >
+          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-bold tracking-[0.14em] uppercase shadow-sm">
+            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+            CAREERS
+          </div>
+          <h1 className="text-4xl leading-[1.14] font-extrabold tracking-tight text-slate-900 sm:text-6xl">
+            Build your career with meaningful work, continuous growth, and
+            innovation.
+          </h1>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-3xl shadow-xl"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80"
+            alt="Slower Careers Illustration"
+            className="h-[320px] w-full object-cover sm:h-[440px]"
+          />
+        </motion.div>
+      </section>
+
+      {/* ====================================================================
+          2. OUR POSITIONS (INFINITE SCROLLING PILLS + JOIN US CTA)
+      ==================================================================== */}
+      <section
+        id="positions"
+        className="overflow-hidden border-y border-slate-200 bg-white py-24"
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+                <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+                ROLES AT SLOWER
+              </div>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Our Positions
+              </h2>
+            </div>
+
+            <a
+              href="https://jobs.slower.vn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#00A86B] px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#008A57] hover:shadow-lg"
+            >
+              Join Us
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-12 space-y-4 select-none">
+          <div className="relative flex w-full overflow-hidden">
+            <div className="flex w-max animate-[marqueeRight_34s_linear_infinite] gap-4">
+              {[...TOP_ROLES, ...TOP_ROLES, ...TOP_ROLES].map((role, idx) => (
+                <span
+                  key={`top-${idx}`}
+                  className="inline-flex items-center rounded-full border border-slate-200 bg-[#FAF9F6] px-7 py-3.5 text-base font-semibold text-slate-800 shadow-sm"
+                >
+                  {role}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative flex w-full overflow-hidden">
+            <div className="flex w-max animate-[marqueeLeft_34s_linear_infinite] gap-4">
+              {[...BOTTOM_ROLES, ...BOTTOM_ROLES, ...BOTTOM_ROLES].map(
+                (role, idx) => (
+                  <span
+                    key={`bot-${idx}`}
+                    className="inline-flex items-center rounded-full border border-slate-200 bg-[#FAF9F6] px-7 py-3.5 text-base font-semibold text-slate-800 shadow-sm"
+                  >
+                    {role}
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          3. MORE THAN JUST A WORKPLACE (6 PILLARS)
+      ==================================================================== */}
+      <section id="workplace" className="py-24 px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto mb-16 max-w-2xl text-center">
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+              WHY SLOWER
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              More Than Just a Workplace
+            </h2>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {PILLARS.map((item) => (
+              <motion.div
+                key={item.num}
+                whileHover={{ y: -4 }}
+                className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
+              >
+                <span className="text-xs font-extrabold text-[#00A86B]">
+                  {item.num}
+                </span>
+                <h3 className="mt-2 text-lg font-bold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  “{item.desc}”
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          4. INFINITE HORIZONTAL TEAM PHOTO CAROUSEL
+      ==================================================================== */}
+      <section className="overflow-hidden pb-16">
+        <div
+          className="group relative w-full overflow-hidden"
+          title="Hover to pause"
+        >
+          <div className="flex w-max animate-[marqueeLeft_35s_linear_infinite] gap-0 group-hover:[animation-play-state:paused]">
+            {[...TEAM_PHOTOS, ...TEAM_PHOTOS].map((src, idx) => (
+              <div key={idx} className="h-72 w-96 shrink-0">
+                <img
+                  src={src}
+                  alt={`Slower Team Moment ${idx + 1}`}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          5. OUR TEAMS — INTERACTIVE GLOBAL TEAM MAP
+      ==================================================================== */}
+      <section
+        id="global-team"
+        className="border-y border-slate-200 bg-white py-24 px-6"
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+              OUR TEAMS
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              “Global Talent, One Team”
+            </h2>
+            <p className="mt-4 text-slate-600">
+              Our teammates come from different countries and backgrounds,
+              connected by one shared journey at Slower.
+            </p>
+
+            <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+              {GLOBAL_LOCATIONS.map((loc) => (
+                <button
+                  key={loc.id}
+                  type="button"
+                  onMouseEnter={() => setHoveredCountry(loc.id)}
+                  onMouseLeave={() => setHoveredCountry(null)}
+                  className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
+                    hoveredCountry === loc.id
+                      ? "border-[#00A86B] bg-[#00A86B] text-white"
+                      : "border-slate-200 bg-[#FAF9F6] text-slate-700 hover:border-slate-400"
+                  }`}
+                >
+                  {loc.flag} {loc.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative mx-auto mt-12 max-w-4xl overflow-hidden rounded-3xl border border-slate-200 bg-[#0F172A] p-4 shadow-xl sm:p-8">
+            <svg
+              viewBox="0 0 1000 500"
+              className="h-auto w-full"
+              aria-label="Slower Global Team World Map"
+            >
+              <g fill="#1E293B" stroke="#334155" strokeWidth="1">
+                <path d="M120,95 L270,85 L310,150 L250,235 L195,245 L155,190 Z" />
+                <path d="M265,270 L335,295 L315,425 L275,445 L250,350 Z" />
+                <path d="M455,95 L565,85 L580,165 L470,175 L450,135 Z" />
+                <path d="M465,195 L575,195 L595,310 L535,395 L485,320 Z" />
+                <path d="M585,95 L865,105 L885,245 L795,295 L675,275 L615,205 Z" />
+                <circle cx="822" cy="278" r="10" />
+                <ellipse cx="785" cy="312" rx="35" ry="10" />
+                <path d="M785,355 L895,350 L905,425 L805,435 Z" />
+              </g>
+
+              <g fill="none" stroke="#00A86B" strokeWidth="1.75" opacity="0.7">
+                <path
+                  d="M775,268 Q495,60 215,185"
+                  strokeDasharray="6 6"
+                  className="animate-[dash_18s_linear_infinite]"
+                />
+                <path
+                  d="M775,268 Q735,220 695,245"
+                  strokeDasharray="5 5"
+                  className="animate-[dash_12s_linear_infinite]"
+                />
+                <path
+                  d="M775,268 Q750,230 765,195"
+                  strokeDasharray="5 5"
+                  className="animate-[dash_12s_linear_infinite]"
+                />
+                <path
+                  d="M775,268 Q800,255 822,278"
+                  strokeDasharray="4 4"
+                  className="animate-[dash_10s_linear_infinite]"
+                />
+                <path
+                  d="M775,268 Q830,325 845,395"
+                  strokeDasharray="6 6"
+                  className="animate-[dash_14s_linear_infinite]"
+                />
+              </g>
+
+              {GLOBAL_LOCATIONS.map((loc) => {
+                const isHovered = hoveredCountry === loc.id;
+                return (
+                  <g
+                    key={loc.id}
+                    className="cursor-pointer"
+                    onMouseEnter={() => setHoveredCountry(loc.id)}
+                    onMouseLeave={() => setHoveredCountry(null)}
+                  >
+                    <circle
+                      cx={loc.x}
+                      cy={loc.y}
+                      r={isHovered ? 22 : 14}
+                      fill="#00A86B"
+                      opacity={isHovered ? 0.45 : 0.25}
+                      className="transition-all duration-300"
+                    />
+                    <circle
+                      cx={loc.x}
+                      cy={loc.y}
+                      r={isHovered ? 7 : 5.5}
+                      fill={isHovered ? "#FACC15" : "#00A86B"}
+                      stroke="#FFFFFF"
+                      strokeWidth="2"
+                    />
+                    {isHovered && (
+                      <g transform={`translate(${loc.x}, ${loc.y - 26})`}>
+                        <rect
+                          x="-55"
+                          y="-16"
+                          width="110"
+                          height="26"
+                          rx="13"
+                          fill="#FFFFFF"
+                        />
+                        <text
+                          x="0"
+                          y="1"
+                          textAnchor="middle"
+                          fill="#0F172A"
+                          fontSize="12"
+                          fontWeight="700"
+                        >
+                          {loc.name}
+                        </text>
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
+            </svg>
+            <p className="mt-2 text-center text-xs text-slate-400">
+              Hover over a highlighted country marker to view team location
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          6. MEET THE TEAM — EMPLOYEE TESTIMONIALS CAROUSEL
+      ==================================================================== */}
+      <section className="py-24 px-6">
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-12 text-center">
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+              MEET THE TEAM
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-orange-600 sm:text-4xl">
+              WHAT OUR EMPLOYEES HAVE TO SAY
+            </h2>
+          </div>
+
+          <div className="relative rounded-3xl border-2 border-orange-500 bg-white p-8 shadow-xl sm:p-14">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTestimonial}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="text-center"
+              >
+                <div className="text-5xl font-black text-orange-500">❞</div>
+                <p className="mt-4 text-base leading-relaxed text-slate-800 sm:text-lg">
+                  “{TESTIMONIALS[activeTestimonial].quote}”
+                </p>
+                <div className="mt-6 text-sm font-bold tracking-wider text-orange-600">
+                  slower
+                </div>
+                <img
+                  src={TESTIMONIALS[activeTestimonial].avatar}
+                  alt={TESTIMONIALS[activeTestimonial].name}
+                  className="mx-auto mt-4 h-16 w-16 rounded-full border-2 border-slate-200 object-cover"
+                />
+                <div className="mt-3 text-base font-extrabold uppercase tracking-wide">
+                  {TESTIMONIALS[activeTestimonial].name}
+                </div>
+                <div className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                  {TESTIMONIALS[activeTestimonial].role}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveTestimonial(
+                    (prev) =>
+                      (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                  )
+                }
+                aria-label="Previous testimonial"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-[#FAF9F6] transition hover:bg-slate-900 hover:text-white"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <div className="flex gap-2">
+                {TESTIMONIALS.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setActiveTestimonial(i)}
+                    aria-label={`Select testimonial ${i + 1}`}
+                    className={`h-2.5 cursor-pointer rounded-full transition-all ${
+                      i === activeTestimonial
+                        ? "w-7 bg-orange-500"
+                        : "w-2.5 bg-slate-300"
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveTestimonial(
+                    (prev) => (prev + 1) % TESTIMONIALS.length
+                  )
+                }
+                aria-label="Next testimonial"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-[#FAF9F6] transition hover:bg-slate-900 hover:text-white"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          7. WHO WE ARE — SPLIT ACCORDION + WORKPLACE PHOTO
+      ==================================================================== */}
+      <section
+        id="who-we-are"
+        className="border-y border-slate-200 bg-white py-24 px-6"
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+              WHO WE ARE
+            </div>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              A Growing Startup with Global Impact
+            </h2>
+          </div>
+
+          <div className="grid items-stretch gap-12 lg:grid-cols-12">
+            <div className="flex flex-col justify-center lg:col-span-6">
+              <div className="divide-y divide-slate-200 border-y border-slate-200">
+                {WHO_WE_ARE_ACCORDION.map((item, idx) => {
+                  const isOpen = openWhoIndex === idx;
+                  return (
+                    <div
+                      key={item.title}
+                      className={`transition-colors ${
+                        isOpen
+                          ? "my-2 rounded-2xl border border-slate-200 bg-[#FAF9F6] px-5 py-6"
+                          : "px-2 py-5"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenWhoIndex(isOpen ? null : idx)}
+                        className="flex w-full cursor-pointer items-center justify-between text-left"
+                      >
+                        <span
+                          className={`text-lg font-bold transition-colors sm:text-xl ${
+                            isOpen
+                              ? "text-slate-950"
+                              : "text-slate-700 hover:text-slate-950"
+                          }`}
+                        >
+                          {item.title}
+                        </span>
+                        <span className="ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700">
+                          {isOpen ? (
+                            <Minus className="h-4 w-4 text-[#00A86B]" />
+                          ) : (
+                            <Plus className="h-4 w-4" />
+                          )}
+                        </span>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                            className="overflow-hidden"
+                          >
+                            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                              {item.content}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="h-full min-h-[380px] overflow-hidden rounded-3xl border border-slate-200 shadow-lg">
+                <img
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80"
+                  alt="Slower Modern Workplace"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          8. BENEFITS — HORIZONTAL ROW OF 3D CONTENT BLOCKS
+      ==================================================================== */}
+      <section id="benefits" className="py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+                <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+                PERKS & BENEFITS
+              </span>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                Designed Around Your Well-Being, Growth & Global Impact
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => scrollBenefits("left")}
+                aria-label="Scroll benefits left"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 shadow-sm transition hover:bg-slate-900 hover:text-white"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollBenefits("right")}
+                aria-label="Scroll benefits right"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 shadow-sm transition hover:bg-slate-900 hover:text-white"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          ref={benefitsRowRef}
+          className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-8 [scrollbar-width:thin] lg:px-[max(1.5rem,calc((100vw-72rem)/2))]"
+        >
+          {BENEFITS_LIST.map((benefit, index) => {
+            const isAlternated = index % 2 === 1;
+            return (
+              <motion.div
+                key={benefit.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                className={`flex w-[320px] shrink-0 snap-start flex-col items-center gap-6 rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm transition-shadow hover:shadow-md sm:w-[540px] sm:p-8 ${
+                  isAlternated ? "sm:flex-row-reverse" : "sm:flex-row"
+                }`}
+              >
+                <div
+                  className={`flex h-44 w-full shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${benefit.accentBg} sm:h-48 sm:w-48`}
+                >
+                  <Benefit3DArtwork id={benefit.id} />
+                </div>
+
+                <div className="flex-1 text-center sm:text-left">
+                  <span className="inline-block text-xs font-extrabold tracking-widest uppercase text-[#00A86B]">
+                    0{index + 1}
+                  </span>
+                  <h3 className="mt-1.5 text-xl font-extrabold tracking-tight text-slate-900">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    {benefit.description}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ====================================================================
+          9. HIRING PROCESS — 6-STEP RECRUITMENT TIMELINE
+      ==================================================================== */}
+      <section
+        id="hiring-process"
+        className="border-y border-slate-200 bg-white py-24 px-6"
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto mb-16 max-w-2xl text-center">
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+              HIRING PROCESS
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              6-Step Recruitment Timeline
+            </h2>
+            <p className="mt-3 text-slate-600">
+              A transparent and straightforward process to help us find the
+              right match.
+            </p>
+          </div>
+
+          <div className="relative rounded-3xl border border-slate-200 bg-[#FAF9F6] px-6 py-12 sm:px-10">
+            <div className="grid grid-cols-2 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+              {HIRING_STEPS.map((item, idx) => {
+                const IconComponent = item.icon;
+                const isSelected = activeStepTooltip === idx;
+                return (
+                  <div
+                    key={item.step}
+                    onMouseEnter={() => setActiveStepTooltip(idx)}
+                    onMouseLeave={() => setActiveStepTooltip(null)}
+                    onClick={() =>
+                      setActiveStepTooltip(isSelected ? null : idx)
+                    }
+                    className="group relative flex cursor-pointer flex-col items-center text-center"
+                  >
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400 group-hover:text-[#00A86B]">
+                      {item.step}
+                    </span>
+
+                    <div className="relative mt-3 flex w-full items-center justify-center">
+                      <div
+                        className={`z-10 flex h-14 w-14 items-center justify-center rounded-2xl border transition-all ${
+                          idx === 5
+                            ? "border-[#00A86B] bg-[#00A86B] text-white shadow-md"
+                            : "border-slate-200 bg-white text-slate-800 group-hover:border-[#00A86B] group-hover:bg-[#00A86B] group-hover:text-white"
+                        }`}
+                      >
+                        <IconComponent className="h-6 w-6" />
+                      </div>
+
+                      {idx < HIRING_STEPS.length - 1 && (
+                        <div className="absolute right-[-14px] z-20 hidden items-center text-slate-300 lg:flex">
+                          <ArrowRight className="h-4 w-4" />
+                        </div>
+                      )}
+                    </div>
+
+                    <h3 className="mt-4 max-w-[130px] text-sm font-bold leading-snug text-slate-900">
+                      {item.title}
+                    </h3>
+
+                    {isSelected && (
+                      <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-600 shadow-md">
+                        <p>{item.desc}</p>
+                        <p className="mt-1.5 font-bold text-[#00A86B]">
+                          {item.expect}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          10. INTERVIEW GUIDE — 2-PANEL INTERACTIVE SLIDESHOW
+      ==================================================================== */}
+      <section id="interview-guide" className="py-24 px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+              INTERVIEW GUIDE
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              How to Make the Most of Your Interview
+            </h2>
+          </div>
+
+          <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md">
+            <div className="grid md:grid-cols-12">
+              <div className="relative min-h-[280px] bg-slate-900 md:col-span-5">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={guideSlide}
+                    src={INTERVIEW_SLIDES[guideSlide].illustration}
+                    alt={INTERVIEW_SLIDES[guideSlide].title}
+                    initial={{ opacity: 0.4, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0.4 }}
+                    transition={{ duration: 0.35 }}
+                    className="h-full w-full object-cover"
+                  />
+                </AnimatePresence>
+                <div className="absolute bottom-4 left-4 rounded-full bg-slate-950/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                  {INTERVIEW_SLIDES[guideSlide].caption}
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between p-8 sm:p-10 md:col-span-7">
+                <div>
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+                    <span className="text-xs font-extrabold uppercase tracking-widest text-[#00A86B]">
+                      {guideSlide + 1} / {INTERVIEW_SLIDES.length}
+                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={prevSlide}
+                        aria-label="Previous slide"
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-[#FAF9F6] text-slate-700 transition hover:bg-slate-900 hover:text-white"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={nextSlide}
+                        aria-label="Next slide"
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-[#FAF9F6] text-slate-700 transition hover:bg-slate-900 hover:text-white"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={guideSlide}
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -24 }}
+                      transition={{ duration: 0.28 }}
+                      className="mt-6"
+                    >
+                      <h3 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+                        {INTERVIEW_SLIDES[guideSlide].title}
+                      </h3>
+                      <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-600">
+                        {INTERVIEW_SLIDES[guideSlide].bullets.map(
+                          (bullet, idx) => (
+                            <li key={idx} className="flex items-start gap-2.5">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00A86B]" />
+                              <span>{bullet}</span>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <div className="mt-8 flex items-center gap-2 pt-4">
+                  {INTERVIEW_SLIDES.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setGuideSlide(idx)}
+                      aria-label={`Go to slide ${idx + 1}`}
+                      className={`h-2 cursor-pointer rounded-full transition-all ${
+                        idx === guideSlide
+                          ? "w-8 bg-[#00A86B]"
+                          : "w-2 bg-slate-300 hover:bg-slate-400"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
+            <button
+              type="button"
+              onClick={handleDownloadGuide}
+              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#00A86B] px-8 py-4 text-sm font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#008A57] hover:shadow-emerald-600/30"
+            >
+              <Download className="h-4 w-4" />
+              Download Full Interview Guide (PDF)
+            </button>
+
+            {downloadNotice && (
+              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-[#008A57]">
+                <CheckCircle2 className="h-4 w-4 text-[#00A86B]" />
+                Preparing Slower_Interview_Guide_Full.pdf for download...
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          11. CANDIDATE FAQ SECTION (UNBOXED & SPACIOUS)
+      ==================================================================== */}
+      <FaqErrorBoundary>
+        <CandidateFaqSection />
+      </FaqErrorBoundary>
+
+      {/* ====================================================================
+          12. PRE-FOOTER: CANDIDATE EXPERIENCE SURVEY (UNIFIED WHITE THEME)
+      ==================================================================== */}
+      <section className="border-t border-slate-200 bg-white py-24 px-6 text-slate-900">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+          <div>
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-slate-500">
+              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+              CANDIDATE EXPERIENCE SURVEY
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Your feedback helps Slower improve every day
+            </h2>
+            <p className="mt-4 leading-relaxed text-slate-600">
+              Thank you for your interest in Slower. Please take this
+              confidential 2-minute survey to share your honest feedback,
+              helping us refine and elevate our recruitment experience every
+              day.
+            </p>
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setSurveySubmitted(true);
+            }}
+            className="rounded-3xl border border-slate-200 bg-[#FAF9F6] p-8 shadow-sm sm:p-10"
+          >
+            {surveySubmitted ? (
+              <div className="py-10 text-center">
+                <CheckCircle2 className="mx-auto h-12 w-12 text-[#00A86B]" />
+                <h3 className="mt-4 text-xl font-bold text-slate-900">
+                  Thank you for your feedback!
+                </h3>
+                <p className="mt-2 text-sm text-slate-600">
+                  Your insights help us create a better experience for every
+                  candidate.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-5">
+                <div>
+                  <label className="block text-sm font-bold text-slate-900">
+                    1. How would you rate your overall experience with Slower?
+                  </label>
+                  <div className="mt-2.5 flex gap-2">
+                    {[1, 2, 3, 4, 5].map((num) => (
+                      <button
+                        type="button"
+                        key={num}
+                        onClick={() => setRating(num)}
+                        className={`flex-1 cursor-pointer rounded-xl border py-2.5 text-sm font-bold transition ${
+                          rating === num
+                            ? "border-[#00A86B] bg-[#00A86B] text-white shadow-sm"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-[#00A86B] hover:text-[#00A86B]"
+                        }`}
+                      >
+                        {num}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-slate-900">
+                    2. What did you enjoy most about our recruitment process?
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Share what stood out..."
+                    className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 shadow-xs focus:border-[#00A86B] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-slate-900">
+                    3. How can we improve this experience for future candidates?
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your suggestions..."
+                    className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 shadow-xs focus:border-[#00A86B] focus:outline-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full cursor-pointer rounded-full bg-[#00A86B] py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#008A57]"
+                >
+                  Submit Feedback
+                </button>
+              </div>
+            )}
+          </form>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          13. FOOTER & COMMUNICATION
+      ==================================================================== */}
+      <footer className="border-t border-white/10 bg-[#0B1120] py-16 px-6 text-slate-400">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-3">
+            <div>
+              <div className="text-2xl font-extrabold text-white">
+                Slower<span className="text-[#00A86B]">.</span>
+              </div>
+              <p className="mt-2 font-semibold text-[#00A86B]">
+                “Move Slower, Build Better”
+              </p>
+              <p className="mt-3 text-sm leading-relaxed">
+                Empowering global talent to build thoughtful, AI-driven
+                technology with real ownership and lasting impact.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-white">Quick Navigation</h4>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <a href="#positions" className="hover:text-white">
+                    Open Positions
+                  </a>
+                </li>
+                <li>
+                  <a href="#hiring-process" className="hover:text-white">
+                    6-Step Process
+                  </a>
+                </li>
+                <li>
+                  <a href="#interview-guide" className="hover:text-white">
+                    Interview Guide
+                  </a>
+                </li>
+                <li>
+                  <a href="#candidate-faq" className="hover:text-white">
+                    Candidate FAQ
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-white">How to Contact Us</h4>
+              <ul className="mt-4 space-y-3 text-sm">
+                <li>
+                  <a
+                    href="mailto:careers@slower.vn"
+                    className="inline-flex items-center gap-2 hover:text-white"
+                  >
+                    <Mail className="h-4 w-4 text-[#00A86B]" />
+                    careers@slower.vn
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white"
+                  >
+                    <Linkedin className="h-4 w-4 text-[#00A86B]" />
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://facebook.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white"
+                  >
+                    <Facebook className="h-4 w-4 text-[#00A86B]" />
+                    Facebook
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col justify-between gap-4 text-xs sm:flex-row">
+            <span>© 2026 Slower. All rights reserved.</span>
+            <span>
+              Privacy Commitment: We strictly protect all candidates&apos;
+              personal data and recruitment records.
+            </span>
+          </div>
+        </div>
+      </footer>
+
+      {/* ====================================================================
+          KEYFRAME ANIMATIONS & SCOPED SCROLLBAR
+      ==================================================================== */}
+      <style>{`
+        @keyframes marqueeLeft {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        @keyframes marqueeRight {
+          0% {
+            transform: translateX(-50%);
+          }
+          100% {
+            transform: translateX(0%);
+          }
+        }
+        @keyframes dash {
+          to {
+            stroke-dashoffset: -120;
+          }
+        }
+        @keyframes slowerAnswerReveal {
+          0% {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .slower-answer-fade {
+          animation: slowerAnswerReveal 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .slower-faq-scroll::-webkit-scrollbar {
+          width: 5px;
+          height: 5px;
+        }
+        .slower-faq-scroll::-webkit-scrollbar-track {
+          background: rgba(15, 23, 42, 0.04);
+        }
+        .slower-faq-scroll::-webkit-scrollbar-thumb {
+          background: rgba(0, 168, 107, 0.3);
+          border-radius: 999px;
+        }
+        .slower-faq-scroll::-webkit-scrollbar-thumb:hover {
+          background: rgba(0, 168, 107, 0.55);
+        }
+      `}</style>
+    </div>
+  );
+}
+
